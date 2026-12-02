@@ -91,6 +91,7 @@ select,input[type=search]{font:inherit;font-weight:500;color:var(--ink);backgrou
 .cv .meta{display:flex;justify-content:space-between;align-items:center;gap:4px}
 .tag{font-family:var(--display);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:1px 6px;border-radius:999px;background:var(--amber);color:#2A1900}
 .tag.r{background:var(--rose);color:#22071A}
+.tag.t{background:var(--teal);color:#042A22}
 .heat{display:inline-flex;gap:1px}
 .heat svg{width:13px;height:13px;fill:var(--line)}
 .heat svg.hot{fill:var(--rose)}
@@ -173,6 +174,24 @@ details p{margin:10px 0 0;max-width:65ch}
 .trope p.why{color:var(--muted);font-size:14px}
 .trope button{justify-self:start;border:1.5px solid var(--tc);background:transparent;border-radius:999px;padding:6px 12px;font-weight:600;font-size:13px;min-height:36px;color:var(--tc)}
 
+.newgrid{display:grid;gap:22px}
+.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--line);display:grid;gap:14px}
+.tl li{position:relative;display:grid;gap:3px}
+.tl li::before{content:"";position:absolute;left:-25px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--teal)}
+.tl li.out::before{background:var(--teal)}
+.tl .when{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:15px;color:var(--teal)}
+.tl .when span{color:var(--muted);font-weight:600;margin-left:6px}
+.tl b{font-size:17px}
+.tl small{color:var(--muted);font-size:14px}
+.tl p{margin:0;font-size:15px;max-width:60ch}
+.tl button{justify-self:start;background:none;border:0;padding:4px 0;color:var(--amber);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.tcard{background:var(--surface);border:1.5px solid var(--line);border-left:6px solid var(--tc,var(--teal));border-radius:14px;padding:12px 14px;display:grid;gap:4px}
+.tcard h3{font-size:22px;color:var(--tc,var(--teal))}
+.tcard p{margin:0;font-size:15px}
+.talk{background:var(--surface2);border-radius:14px;padding:14px}
+.talk ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.talk li{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.15}
+@media (min-width:760px){.newgrid{grid-template-columns:1.1fr 1fr;gap:32px}}
 footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
 footer p{max-width:65ch;margin:0 0 8px}
 @media (min-width:760px){
@@ -198,7 +217,7 @@ footer p{max-width:65ch;margin:0 0 8px}
   <div class="wrap">
     <div class="top">
       <div class="mark">Well <i>Read</i></div>
-      <nav class="nav"><a href="#shelf">Shelf</a><a href="#moves">Moves</a><a href="#tropes">Tropes</a></nav>
+      <nav class="nav"><a href="#new">New</a><a href="#shelf">Shelf</a><a href="#moves">Moves</a><a href="#tropes">Tropes</a></nav>
     </div>
     <div class="hero-copy">
       <h1>She is 400 pages deep. <em>Catch up in four minutes.</em></h1>
@@ -219,6 +238,15 @@ footer p{max-width:65ch;margin:0 0 8px}
         <select id="scope"></select>
       </div>
       <div class="deal" id="deal" aria-live="polite"><div class="inner" id="dealInner"></div></div>
+    </div>
+  </section>
+
+  <section id="new" style="--c:var(--teal)">
+    <div class="sec-head"><h2>What is <span>new</span></h2><p id="newSub">What is out, what is coming and what everyone is talking about.</p></div>
+    <div class="newgrid">
+      <div><div class="label" style="margin-bottom:10px">Release calendar</div><ol class="tl" id="tl"></ol></div>
+      <div style="display:grid;gap:12px;align-content:start"><div class="label">Trending now</div><div id="trendCards" style="display:grid;gap:10px"></div>
+        <div class="talk"><div class="label" style="margin-bottom:8px">Bring it up at dinner</div><ul id="talk"></ul></div></div>
     </div>
   </section>
 
@@ -254,6 +282,7 @@ footer p{max-width:65ch;margin:0 0 8px}
 
 <script src="books.js"></script>
 <script src="diagrams.js"></script>
+<script src="trends.js"></script>
 <script>
 var ICON = {
   line:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>',
@@ -311,23 +340,28 @@ var EXTRA = {
   "icebreaker":{tr:["prox","first","found","etl"]},
   "love-hypothesis":{tr:["fake","grump","first","bed"]},
   "never-got-over":{tr:["grump","prox","found","touch"]},
-  "twisted-love":{tr:["grump","grey","touch","prox"]}
+  "twisted-love":{tr:["grump","grey","touch","prox"]},
+  "it-ends":{tr:["slow","dark"]},
+  "verity":{tr:["dark","prox","hidden"]},
+  "housemaid":{tr:["dark","hidden"]},
+  "book-lovers":{tr:["etl","grump","slow"]},
+  "people-we-meet":{tr:["slow","first","prox"]},
+  "rwrb":{tr:["etl","fake","hidden"]},
+  "heated-rivalry":{tr:["etl","slow","hidden"]},
+  "haunting-adeline":{tr:["dark","grey","touch"]},
+  "alchemised":{tr:["dark","etl","prox","grey"]},
+  "powerless":{tr:["trials","etl","hidden","slow"]},
+  "divine-rivals":{tr:["etl","slow","hidden"]}
 };
 /* id, title, author, heat, genre, tropes, one-liner */
 var QUICK = [
-["haunting-adeline","Haunting Adeline","H.D. Carlton",5,"c",["dark","grey","touch"],"An author moves into her grandmother's gothic manor and picks up a stalker. Extremely dark, with scenes many readers will not want. Ask her about content warnings before you say a word."],
-["binding-13","Binding 13","Chloe Walsh",2,"c",["slow","touch","first"],"The first Boys of Tommen book. A bullied girl at a new school in Ireland and the rugby star who decides nobody hurts her again. School-age characters, heavy themes, enormous fandom."],
 ["pucking-around","Pucking Around","Emily Rath",5,"c",["found","prox","first"],"A team physical therapist ends up with three hockey players and nobody is asked to choose. The book that made 'why choose' a hockey thing."],
 ["flawless","Flawless","Elsie Silver",4,"c",["prox","grump","slow","bed"],"A pro bull rider with an image problem is assigned a minder: his agent's daughter. Cowboys, shared hotel rooms, small-town Canada."],
 ["done-dusted","Done and Dusted","Lyla Sage",3,"c",["first","found"],"The ranch family's wild-child daughter comes home to Wyoming and falls for her brother's best friend."],
 ["king-of-wrath","King of Wrath","Ana Huang",4,"c",["marriage","grump","etl"],"A billionaire is blackmailed into an engagement with a jewelry heiress he plans to get rid of. He does not get rid of her."],
 ["happy-place","Happy Place","Emily Henry",3,"c",["fake","prox"],"A couple who secretly broke up months ago have to share a bedroom on the yearly friends' trip and act like nothing has changed."],
-["people-we-meet","People We Meet on Vacation","Emily Henry",2,"c",["slow"],"Two opposite best friends took a trip together every summer until one went wrong. This is the trip to fix it."],
-["rwrb","Red, White and Royal Blue","Casey McQuiston",3,"c",["etl","hidden","fake"],"The president's son and a British prince have to fake a friendship after a public disaster, and it turns into a secret romance. Two men."],
 ["butcher-blackbird","Butcher and Blackbird","Brynne Weaver",4,"c",["dark","slow","first"],"Two serial killers who only hunt other killers meet for a yearly contest and slowly fall for each other. Somehow a romantic comedy."],
 ["lights-out","Lights Out","Navessa Allen",4,"c",["dark","grey","first"],"A trauma nurse with a thing for masked men online gets noticed by one of them. Dark, but played for laughs more than fear."],
-["verity","Verity","Colleen Hoover",3,"c",["dark","prox"],"A broke writer is hired to finish a famous author's series and finds a manuscript in the house that she was never meant to read. A thriller with romance in it."],
-["housemaid","The Housemaid","Freida McFadden",2,"c",["dark","hidden"],"Not a romance. A live-in maid with a past takes a job with a rich family, and nothing in that house is what it looks like. The thriller everyone on BookTok has read."],
 ["pumpkin-spice","The Pumpkin Spice Cafe","Laurie Gilmore",2,"c",["grump","prox"],"A woman inherits a small-town cafe and keeps needing help from the gruff farmer who delivers the produce. Cozy and low stakes."],
 ["touch-of-darkness","A Touch of Darkness","Scarlett St. Clair",4,"f",["grey","shadow","prox"],"Hades and Persephone in a modern city. A journalism student loses a bet to the god of the dead and has to create life in the Underworld."],
 ["neon-gods","Neon Gods","Katee Robert",5,"f",["fake","grey","prox","touch"],"Hades and Persephone again, in a modern city without magic. She runs from an arranged marriage and makes a very public deal with him."],
@@ -340,14 +374,9 @@ var QUICK = [
 ["court-cruel","A Court This Cruel and Lovely","Stacia Stark",3,"f",["etl","prox","hidden","slow"],"A village girl hiding forbidden magic strikes a bargain with a brutal mercenary to break into the king's castle."],
 ["shield-of-sparrows","Shield of Sparrows","Devney Perry",3,"f",["marriage","slow","hidden","etl"],"The overlooked princess gets married off in her sister's place to a kingdom that hunts monsters, and keeps running into its infuriating Guardian."],
 ["fate-inked","A Fate Inked in Blood","Danielle L. Jensen",4,"f",["marriage","prox","touch"],"Viking-flavored. A woman with a goddess's blood is claimed as a jarl's wife and guarded by his son, which is the problem."],
-["alchemised","Alchemised","SenLinYu",3,"f",["dark","etl","prox","grey"],"After a lost war, a healer with missing memories is held captive by the enemy's most feared necromancer. Bleak, huge, obsessively loved."],
 ["rose-in-chains","Rose in Chains","Julie Soto",3,"f",["dark","etl","prox","hidden"],"A captured heir is auctioned to the enemy and bought by a boy she knew at school. Dark and tense."],
 ["knight-moth","The Knight and the Moth","Rachel Gillig",2,"f",["slow","etl","found"],"A cloistered prophetess and a rude, faithless knight go looking for her missing sisters."],
 ["everflame","Spark of the Everflame","Penn Cole",3,"f",["slow","hidden","etl","touch"],"A mortal healer with a secret gets pulled into the world of the immortals who rule her. Slow build, big payoff later."],
-["powerless","Powerless","Lauren Roberts",2,"f",["trials","etl","hidden","slow"],"A girl with no powers fakes her way through deadly trials while the prince whose job is hunting people like her falls for her."],
-["divine-rivals","Divine Rivals","Rebecca Ross",1,"f",["etl","slow","hidden"],"Rival young journalists, a war between gods and magic typewriters that deliver anonymous letters. Sweet and sad."],
-["cruel-prince","The Cruel Prince","Holly Black",1,"f",["etl","grey","marriage"],"A human girl raised in Faerie schemes her way to power and tangles with the cruelest prince at court."],
-["shatter-me","Shatter Me","Tahereh Mafi",2,"f",["grey","first","touch"],"A girl whose touch can kill is locked away until a young commander decides she is a weapon. Ask her about Warner."],
 ["lightlark","Lightlark","Alex Aster",2,"f",["trials","hidden","grey"],"Six cursed rulers meet on an island once a century for a game where one of them has to die."],
 ["heartless-hunter","Heartless Hunter","Kristen Ciccarelli",3,"f",["etl","hidden","fake"],"A witch hiding as a shallow socialite courts the witch hunter trying to catch her. Each plans to use the other."],
 ["broken-heart","Once Upon a Broken Heart","Stephanie Garber",1,"f",["grey","slow"],"A heartbroken girl makes a deal with a dangerous immortal whose kiss is fatal. Fairy-tale pretty."],
@@ -355,14 +384,11 @@ var QUICK = [
 ["no-worlds","Daughter of No Worlds","Carissa Broadbent",3,"f",["slow","grump","found","prox"],"A woman who bought her own freedom trains under a grumpy hermit wizard so she can go back for the people she left."],
 ["phantasma","Phantasma","Kaylie Smith",4,"f",["trials","prox","grey"],"A necromancer enters a deadly haunted-mansion contest and makes a bargain with a phantom who offers to help."],
 ["wren","The Wren in the Holly Library","K.A. Linde",3,"f",["prox","grey","found"],"A thief in a monster-run New York breaks into the wrong library and ends up doing a heist with its owner."],
-["heated-rivalry","Heated Rivalry","Rachel Reid",4,"c",["etl","slow","hidden"],"Two rival pro hockey stars keep a secret going for years. Two men, a hit TV show and a huge fan base."],
-["it-ends","It Ends with Us","Colleen Hoover",3,"c",[],"A florist falls for a surgeon as her first love comes back into her life. It is really about leaving an abusive relationship, so tread gently."],
-["book-lovers","Book Lovers","Emily Henry",3,"c",["etl","slow"],"A sharp literary agent keeps running into her editor nemesis in a tiny town. Witty, grown-up, low drama."]
 ];
 var RECS = {
   "fourth-wing":[["quicksilver","Same snark and fighting, with fae and swords in place of dragons."],["shield-of-sparrows","Monsters, a kingdom at war and a slow build with a man she cannot stand."],["fate-inked","A fighter heroine with rare magic and a lot more heat."]],
   "acotar":[["serpent","Another dark court, another love interest who is not what he seems."],["everflame","Readers call it the closest thing to the ACOTAR feeling."],["wicked","A demon prince, a bargain and plenty of banter."]],
-  "throne-of-glass":[["no-worlds","A driven heroine, a long war and a romance that takes its time."],["cruel-prince","Court scheming and a heroine who wants power more than a boyfriend."],["powerless","Trials, knives and a prince, in a quicker read."]],
+  "throne-of-glass":[["no-worlds","A driven heroine, a long war and a romance that takes its time."],["sun-queen","Deadly trials, a scheming court and a heroine nobody saw coming."],["powerless","Trials, knives and a prince, in a quicker read."]],
   "crescent-city":[["wren","City fantasy with monsters, a heist and a sharp-mouthed lead."],["bride","Modern setting, vampires and wolves, fated mates."],["zodiac","Very long, very dramatic and impossible to put down."]],
   "blood-and-ash":[["fate-inked","Forbidden guard romance and a high heat level."],["everflame","A sheltered heroine finds out everything she was told is wrong."],["wicked","A bickering couple and a prince with secrets."]],
   "quicksilver":[["moon-hatched","Big strange world, a gruff hero and fated mates."],["shield-of-sparrows","Enemies who snipe at each other across a monster-filled kingdom."],["phantasma","A dangerous game and a very spicy bargain."]],
@@ -377,13 +403,25 @@ var RECS = {
   "icebreaker":[["pucking-around","More hockey, more heat and more than one love interest."],["heated-rivalry","The hockey romance everyone is talking about."],["flawless","Swap the rink for a rodeo."]],
   "love-hypothesis":[["book-lovers","Smart, funny and grown-up."],["bride","Same author, with vampires and werewolves."],["happy-place","A couple pretending in front of their friends."]],
   "never-got-over":[["flawless","Small town, cowboys and a grump who softens."],["done-dusted","A ranch, a big family and her brother's best friend."],["pumpkin-spice","A cozy small town with a gruff farmer."]],
+  "it-ends":[["verity","Same author, much darker and twistier."],["never-got-over","A woman starting over in a new town, with a much warmer ending."],["people-we-meet","A love that waited years, minus the heartbreak."]],
+  "verity":[["housemaid","The other thriller everyone on BookTok has read."],["haunting-adeline","Dark, obsessive and impossible to put down."],["it-ends","Same author, heartbreak in place of horror."]],
+  "housemaid":[["verity","A secret manuscript and an ending people still fight about."],["butcher-blackbird","Killers, but funny and romantic."],["lights-out","Dark thrills with a romance on top."]],
+  "book-lovers":[["people-we-meet","Same author, best friends on vacation."],["happy-place","Same author, a fake relationship on a friends' trip."],["love-hypothesis","Smart, funny and swoony."]],
+  "people-we-meet":[["book-lovers","Same author, sharper banter."],["happy-place","Same author, an exes-in-one-bedroom setup."],["it-ends","A first love that comes back, with a lot more tears."]],
+  "rwrb":[["heated-rivalry","Two men in a secret romance, much spicier."],["love-hypothesis","A fake relationship that turns real."],["book-lovers","Banter at the same level."]],
+  "heated-rivalry":[["icebreaker","More hockey, a man and a woman this time."],["pucking-around","Hockey and heat, turned up."],["rwrb","Two men, a secret and a sweeter story."]],
+  "haunting-adeline":[["lights-out","A masked man, played more for laughs."],["her-soul","Dark, explicit and paranormal."],["alchemised","Dark and obsessive, set in a fantasy war."]],
+  "alchemised":[["gild","A captive heroine and a man who is more than he looks."],["serpent","Dark fantasy with a love story full of betrayal."],["haunting-adeline","Another dark obsession, set in the modern day."]],
+  "powerless":[["fourth-wing","Deadly school, rival love interest, much bigger story."],["sun-queen","A deadly contest for a crown."],["lightlark","A game where one ruler has to die."]],
+  "divine-rivals":[["one-dark-window","Moody, lyrical and low on heat."],["knight-moth","Same quiet, lovely ache."],["people-we-meet","Two people in love for years before they say it."]],
   "twisted-love":[["king-of-wrath","Same author, an arranged engagement between two rich families."],["never-got-over","Another grump, and a lot funnier."],["love-hypothesis","A cold man who is soft for one person, minus the revenge."]]
 };
 var PAL=[["#7A1E2C","#FF7A45"],["#2B1B6B","#9D7BFF"],["#0F4C5C","#3FD0B6"],["#6B1B4E","#FF5C8A"],["#5A3B0A","#FFB547"],["#1B3A6B","#5CA8FF"]];
 
-var ALIAS={gild:"gild glint gleam glow gold goldfinch plated prisoner","fourth-wing":"empyrean iron flame onyx storm",acotar:"acotar mist and fury wings and ruin silver flames","throne-of-glass":"heir of fire kingdom of ash","crescent-city":"house of earth and blood","blood-and-ash":"fbaa flesh and fire",quicksilver:"brimstone fae and alchemy",serpent:"crowns of nyaxia ashes and the star-cursed king","moon-hatched":"moonfall ballad of falling dragons","bridge-kingdom":"traitor queen",zodiac:"the awakening",icebreaker:"maple hills wildfire daydream","never-got-over":"knockemout","twisted-love":"twisted games hate lies","binding-13":"boys of tommen keeping 13",powerless:"reckless fearless","cruel-prince":"folk of the air",wicked:"kingdom of the cursed feared",bride:"mate","one-dark-window":"two twisted crowns shepherd king",flawless:"chestnut springs","done-dusted":"rebel blue ranch","touch-of-darkness":"hades persephone","broken-heart":"ballad of never after","no-worlds":"war of lost hearts","alchemised":"manacled"};
+var ALIAS={gild:"gild glint gleam glow gold goldfinch plated prisoner","fourth-wing":"empyrean iron flame onyx storm",acotar:"acotar mist and fury wings and ruin silver flames splintered harmony forgotten melody","throne-of-glass":"heir of fire kingdom of ash","crescent-city":"house of earth and blood","blood-and-ash":"fbaa flesh and fire",quicksilver:"brimstone fae and alchemy",serpent:"crowns of nyaxia ashes and the star-cursed king","moon-hatched":"moonfall ballad of falling dragons","bridge-kingdom":"traitor queen",zodiac:"the awakening",icebreaker:"maple hills wildfire daydream","never-got-over":"knockemout","twisted-love":"twisted games hate lies",powerless:"reckless fearless",wicked:"kingdom of the cursed feared",bride:"mate","one-dark-window":"two twisted crowns shepherd king",flawless:"chestnut springs","done-dusted":"rebel blue ranch","touch-of-darkness":"hades persephone","broken-heart":"ballad of never after","no-worlds":"war of lost hearts","alchemised":"manacled"};
 BOOKS.forEach(function(b){b.full=true;b.genre=b.g||"f";b.tr=EXTRA[b.id].tr;});
-QUICK.forEach(function(q){BOOKS.push({id:q[0],t:q[1],a:q[2],heat:q[3],genre:q[4],tr:q[5],tldr:q[6],full:false});});
+if(window.NEWBOOKS) NEWBOOKS.forEach(function(q){if(!QUICK.some(function(x){return x[0]===q[0];})) QUICK.push(q.concat([true]));});
+QUICK.forEach(function(q){BOOKS.push({id:q[0],t:q[1],a:q[2],heat:q[3],genre:q[4],tr:q[5].filter(function(k){return TROPES[k];}),tldr:q[6],full:false,fresh:!!q[7]});});
 var byId={}; BOOKS.forEach(function(b,i){byId[b.id]=b;b.c=PAL[i%PAL.length];});
 
 /* deck */
@@ -494,7 +532,7 @@ function renderTiles(){
   document.getElementById("shelfCount").textContent=BOOKS.length+" of the biggest series and standalones on BookTok. "+BOOKS.filter(function(b){return b.full;}).length+" have a full brief. Tap a cover.";
   document.getElementById("tiles").innerHTML=list.length?list.map(function(b){
     return '<button class="cv" data-open="'+b.id+'" aria-current="'+(state.current===b.id)+'">'+coverHTML(b)+
-      '<span class="ttl">'+esc(b.t)+'</span><span class="meta">'+heat(b.heat)+(shelf.indexOf(b.id)>=0?'<span class="tag r">Reading</span>':(b.full?'<span class="tag">Brief</span>':''))+'</span></button>';
+      '<span class="ttl">'+esc(b.t)+'</span><span class="meta">'+heat(b.heat)+(shelf.indexOf(b.id)>=0?'<span class="tag r">Reading</span>':(b.full?'<span class="tag">Brief</span>':(b.fresh?'<span class="tag t">New</span>':'')))+'</span></button>';
   }).join(""):'<p class="empty">Nothing matches. Clear the search or pick another trope.</p>';
 }
 function h3(k,t,col){return '<h3><span style="color:'+col+';display:inline-flex">'+ICON[k]+'</span>'+t+'</h3>';}
@@ -541,6 +579,20 @@ function renderMoves(){
       '<div class="body"><h3>'+esc(m.t)+'</h3><p class="where">'+esc(m.where)+'</p><ol>'+m.steps.map(function(s){return '<li><span>'+esc(s)+'</span></li>';}).join("")+'</ol>'+
       '<p class="say"><small>Say</small>'+esc(m.say)+'</p></div></article>';
   }).join("");
+}
+function renderNew(){
+  if(!window.TRENDS) return;
+  var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function when(d){var p=d.split("-");return M[+p[1]-1]+(p[2]?" "+(+p[2])+",":"")+" "+p[0];}
+  document.getElementById("newSub").textContent="What is out, what is coming and what everyone is talking about. Updated "+when(TRENDS.updated)+".";
+  document.getElementById("tl").innerHTML=TRENDS.releases.map(function(r){
+    var lab=r.status==="out"?"Out now":(r.status==="month"?"This month":"Coming");
+    return '<li class="'+(r.status==="out"?"out":"")+'"><span class="when">'+esc(when(r.date))+'<span>'+lab+'</span></span><b>'+esc(r.t)+'</b><small>'+esc(r.a)+'. '+esc(r.series)+'</small><p>'+esc(r.note)+'</p>'+
+      (r.book&&byId[r.book]?'<button data-open="'+r.book+'">Catch up on '+esc(byId[r.book].t)+'</button>':'')+'</li>';
+  }).join("");
+  document.getElementById("trendCards").innerHTML=TRENDS.trends.map(function(t){var c=TROPES[t.tr]?TROPES[t.tr][3]:"#3FD0B6";
+    return '<article class="tcard" style="--tc:'+c+'"><h3>'+esc(t.h)+'</h3><p>'+esc(t.b)+'</p>'+(TROPES[t.tr]?'<button class="tchip" style="justify-self:start;border-color:'+c+';color:'+c+'" data-trope="'+t.tr+'">'+esc(TROPES[t.tr][0])+'</button>':'')+'</article>';}).join("");
+  document.getElementById("talk").innerHTML=TRENDS.talk.map(function(q){return '<li>'+esc(q)+'</li>';}).join("");
 }
 function renderTropes(){
   document.getElementById("tropeGrid").innerHTML=Object.keys(TROPES).map(function(k){
@@ -675,7 +727,7 @@ window.addEventListener("hashchange",function(){var id=location.hash.slice(1); i
   if(vid&&location.protocol.indexOf("http")===0&&!/claude/.test(location.hostname)){vid.addEventListener("canplay",function(){vid.classList.add("on");});vid.src="hero.mp4";}
 })();
 
-renderKinds(); renderScope(); renderFilters(); renderMoves(); renderTropes();
+renderKinds(); renderScope(); renderFilters(); renderMoves(); renderTropes(); renderNew();
 var start=location.hash.slice(1);
 showBook(byId[start]?start:(shelf[0]||"acotar"), !!byId[start]);
 deal(false);

@@ -74,6 +74,7 @@ function stageArt(tpl,o){
     if(o.prop==="book") s+='<path d="M138 128l12-5 12 5v12l-12-5-12 5z" fill="'+LIGHT+'"/>';
     if(o.prop==="cups") s+='<rect x="143" y="126" width="11" height="13" rx="2" fill="'+LIGHT+'"/><rect x="93" y="128" width="11" height="13" rx="2" fill="'+LIGHT+'"/><path d="M146 122c0-4 4-4 4-8M96 124c0-4 4-4 4-8" stroke="'+LIGHT+'" stroke-width="1.500" fill="none" opacity=".6"/>';
     if(o.prop==="tv") s+='<rect x="18" y="26" width="70" height="42" rx="5" fill="#3FD0B6" opacity=".85"/><rect x="18" y="26" width="70" height="42" rx="5" fill="none" stroke="'+PROP+'" stroke-width="4"/><path d="M90 50L130 70M90 60L112 96" stroke="#3FD0B6" stroke-width="2" opacity=".3"/>';
+    if(o.prop==="city") s+='<g fill="'+PROP+'"><rect x="10" y="40" width="22" height="60"/><rect x="36" y="22" width="18" height="78"/><rect x="58" y="52" width="26" height="48"/><rect x="170" y="30" width="20" height="70"/><rect x="194" y="48" width="34" height="52"/></g><g fill="#FFB547" opacity=".8"><rect x="16" y="50" width="4" height="4"/><rect x="40" y="34" width="4" height="4"/><rect x="46" y="60" width="4" height="4"/><rect x="176" y="44" width="4" height="4"/><rect x="204" y="60" width="4" height="4"/></g>';
     if(o.prop==="moons") s+='<circle cx="52" cy="38" r="18" fill="'+LIGHT+'"/><circle cx="96" cy="22" r="8" fill="'+LIGHT+'" opacity=".8"/><circle cx="196" cy="34" r="11" fill="'+LIGHT+'" opacity=".8"/><circle cx="170" cy="14" r="4" fill="'+LIGHT+'" opacity=".6"/>';
   }
   if(tpl==="bench"){
@@ -90,6 +91,8 @@ function stageArt(tpl,o){
   }
   if(tpl==="door"){
     s+='<path d="M176 190V36H222V190" stroke="'+PROP+'" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M180 188V40H218V188Z" fill="#FFB547" opacity=".16"/>';
+    if(o.prop==="rose") s+='<path d="M120 188c0-12 4-22 2-34" stroke="#3FD0B6" stroke-width="3" fill="none"/><circle cx="122" cy="150" r="8" fill="#FF5C8A"/><circle cx="119" cy="148" r="4" fill="#B81D4A"/>';
+    if(o.prop==="letter") s+='<rect x="160" y="178" width="22" height="12" rx="1.500" fill="'+LIGHT+'"/><path d="M160 178l11 7 11-7" stroke="'+PROP+'" stroke-width="1.500" fill="none"/>';
     s+=fig({head:[150,58],sh:[150,80],hip:[150,132],k1:[148,162],f1:[144,188],k2:[154,162],f2:[158,188],arms:[[[164,92],[176,100]]]},HIM);
     s+=fig({head:[96,72],sh:[96,92],hip:[96,136],k1:[104,162],f1:[100,188],k2:[92,162],f2:[110,188],arms:[[[102,110],[110,126]]]},HER);
   }
@@ -131,5 +134,16 @@ var STAGE={
 "icebreaker":{t:"The lift",tpl:"lift",steps:["Hands at her hips, knees bent, back straight.","Lift with your legs. A few inches off the floor counts.","Set her down slowly and keep your hands there a second."],say:"I have you. I am not going to drop you."},
 "love-hypothesis":{t:"Coffee Wednesday",tpl:"table",o:{prop:"cups"},steps:["Same table, same time, every week.","Order her drink without asking what it is.","Stay until she finishes it."],say:"Same time next week."},
 "never-got-over":{t:"The porch",tpl:"sit",o:{prop:"cups"},steps:["Two seats, side by side, facing out.","Bring her drink before she asks.","Stay there until the light goes."],say:"I was coming this way anyway."},
+"it-ends":{t:"The rooftop",tpl:"sit",o:{prop:"city"},steps:["Find somewhere high with a view at night. A rooftop, a parking deck, a hill.","Sit side by side, facing out.","Take turns telling one naked truth each."],say:"Your turn. The truth."},
+"verity":{t:"The manuscript",tpl:"sit",o:{prop:"book"},steps:["Sit beside her with something she wrote, or a page of her favorite book.","Read it slowly. Look up at the line that got you.","Ask one question about it."],say:"Tell me the real version."},
+"housemaid":{t:"House rules",tpl:"bench",o:{prop:"pot"},steps:["She sits. You cook, clean and clear without being asked.","Bring her a drink while she reads.","Do not ask for credit. She will notice."],say:"Leave it. I have it."},
+"book-lovers":{t:"The lunch meeting",tpl:"table",o:{prop:"cups"},steps:["Book a table for two. Arrive first.","Let her order first, then argue about one book you both read.","Let her win the argument."],say:"Fine. You were right."},
+"people-we-meet":{t:"The pool",tpl:"hands",o:{water:1},steps:["Hotel pool, lake or hot tub, ideally after dark.","Face her and take both her hands.","Float, talk, and stay until somebody makes you leave."],say:"Same time next year?"},
+"rwrb":{t:"Read the emails",tpl:"sit",o:{prop:"book"},steps:["Write her a short letter, like an email from another century.","Sit beside her and read it out loud.","Give her the page to keep."],say:"History, huh?"},
+"heated-rivalry":{t:"The hotel room",tpl:"door",steps:["Book a hotel room for one night.","Text her the room number using a code name.","Answer the knock like you have been waiting all week."],say:"You took your time."},
+"haunting-adeline":{t:"The agreed visitor",tpl:"door",o:{prop:"rose"},steps:["Plan it together first: the time, the rules and a stop word.","Leave one rose where she will see it.","Arrive at the time she chose, and stop the moment she says the word."],say:"You left it unlocked."},
+"alchemised":{t:"The healer",tpl:"hands",steps:["Let her tend a small scrape or a sore shoulder.","Stay still and quiet while she works.","Take her hands when she is done and thank her."],say:"I am still here because of you."},
+"powerless":{t:"The knife lesson",tpl:"spar",o:{blade:1},steps:["Set up darts or a throwing game.","Stand behind her and fix her stance, hands at her shoulders.","Step back and let her beat you."],say:"Show me again."},
+"divine-rivals":{t:"Under the door",tpl:"door",o:{prop:"letter"},steps:["Write her a letter by hand. Sign it with a fake name.","Slip it under a door she will open tonight.","Do not mention it until she does."],say:"Write me back."},
 "twisted-love":{t:"The swimming lesson",tpl:"hands",o:{water:1},steps:["Stand facing her and take both her hands.","Walk backward. She sets the pace.","Stop the second she says stop."],say:"I have you. One more step."}
 };
