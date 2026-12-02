@@ -28,7 +28,5 @@ var TRENDS = {
   ]
 };
 var NEWBOOKS = [
-  ["rites-of-starling","Rites of the Starling","Devney Perry",3,"f",["marriage","slow","etl"],"Book two of Shield of Sparrows, and the most read romantasy of 2026 on Goodreads. Start with book one."],
-  ["ballad-dragons","The Ballad of Falling Dragons","Sarah A. Parker",3,"f",["mates","slow","hidden"],"Book two of Moonfall, the sequel to When the Moon Hatched."],
   ["starside","Starside","Alex Aster",2,"f",["etl","trials"],"A new series from the author of Lightlark, and one of the year's most read romantasy launches."]
 ];

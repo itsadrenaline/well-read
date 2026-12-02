@@ -363,3 +363,36 @@ BOOKS.push(
  dont:"So it's just letters? Nothing happens?",
  twist:"Roman is Carver, the person she has been writing to. They marry secretly at the front, then he is captured, and book one ends there."}
 );
+
+/* Series guides for the first batch of full briefs. */
+var SERIES = {
+"fourth-wing":[["Fourth Wing","Violet's first year at Basgiath, Tairn and Andarna, Xaden."],["Iron Flame","Year two. The truth about the war comes out."],["Onyx Storm","The search for allies abroad. Huge cliffhanger."],["Threshing Day","A story collection back at Basgiath, September 2026."],["Book four","No date yet."]],
+"acotar":[["A Court of Thorns and Roses","Feyre and Tamlin, Under the Mountain."],["A Court of Mist and Fury","Rhysand and the Night Court. The fan favorite."],["A Court of Wings and Ruin","War with Hybern."],["A Court of Frost and Starlight","A short holiday novella."],["A Court of Silver Flames","Nesta and Cassian. The spiciest one."],["A Court of Splintered Harmony","Book six, October 27, 2026."],["A Court of Forgotten Melody","Book seven, January 12, 2027."]],
+"throne-of-glass":[["The Assassin's Blade","Prequel novellas. Many read it first or fourth."],["Throne of Glass","The competition."],["Crown of Midnight","Celaena as champion. A big reveal."],["Heir of Fire","Rowan enters."],["Queen of Shadows","She comes home."],["Empire of Storms","The war begins. Read together with Tower of Dawn."],["Tower of Dawn","Chaol's healing journey."],["Kingdom of Ash","The finale. Long and emotional."]],
+"crescent-city":[["House of Earth and Blood","The murders and Danika."],["House of Sky and Breath","Rebellion and the crossover ending."],["House of Flame and Shadow","Bryce in another world, then the finale."]],
+"blood-and-ash":[["From Blood and Ash","Poppy and Hawke."],["A Kingdom of Flesh and Fire","After the reveal."],["The Crown of Gilded Bones","A coronation and a war."],["The War of Two Queens","The war."],["A Soul of Ash and Blood","Their history, retold."],["Later books","The main series keeps going, alongside the Flesh and Fire prequels."]],
+"quicksilver":[["Quicksilver","Saeris and Fisher in Yvelia."],["Brimstone","Book two."],["Book three","September 7, 2027."]],
+"serpent":[["The Serpent and the Wings of Night","Oraya and Raihn in the Kejari."],["The Ashes and the Star-Cursed King","The fallout of that ending."],["Later Nyaxia books","Different couples in the same world."]],
+"moon-hatched":[["When the Moon Hatched","Raeve and Kaan."],["The Ballad of Falling Dragons","Book two, 2026."]],
+"bridge-kingdom":[["The Bridge Kingdom","Lara and Aren."],["The Traitor Queen","Lara's fight to win back his trust."],["Later books","Other couples, starting with Zarrah and Keris."]],
+"gild":[["Gild","The cage and the trade."],["Glint","The march with the army."],["Gleam","Rip's point of view arrives."],["Glow","Big reveals."],["Gold","Huge book. Things come together."],["Goldfinch","The finale."]],
+"zodiac":[["The Awakening","The twins arrive."],["Ruthless Fae to Restless Stars","Nine main books in all, plus novellas, including a Christmas one."]],
+"wicked":[["Kingdom of the Wicked","The murder and the summoning."],["Kingdom of the Cursed","Emilia in Hell."],["Kingdom of the Feared","The finale."],["Throne of the Fallen","A different prince's story."]],
+"one-dark-window":[["One Dark Window","Elspeth and Ravyn."],["Two Twisted Crowns","The finale, with Elm."],["The Knight and the Moth","A separate duology from the same author."]],
+"bride":[["Bride","Misery and Lowe."],["Mate","Serena's story."]],
+"icebreaker":[["Icebreaker","Stassie and Nate."],["Wildfire","Russ and Aurora."],["Daydream","Henry and Halle."]],
+"love-hypothesis":[["The Love Hypothesis","Standalone."]],
+"never-got-over":[["Things We Never Got Over","Naomi and Knox."],["Things We Hide from the Light","Nash and Lina."],["Things We Left Behind","Lucian and Sloane."]],
+"twisted-love":[["Twisted Love","Ava and Alex."],["Twisted Games","Bridget and Rhys."],["Twisted Hate","Jules and Josh."],["Twisted Lies","Stella and Christian."]],
+"it-ends":[["It Ends with Us","Lily, Ryle and Atlas."],["It Starts with Us","Lily and Atlas, after."]],
+"verity":[["Verity","Standalone."]],
+"housemaid":[["The Housemaid","Millie and the Winchesters."],["The Housemaid's Secret","Millie's next job."],["The Housemaid Is Watching","Millie with a family of her own."]],
+"book-lovers":[["Book Lovers","Standalone."]],
+"people-we-meet":[["People We Meet on Vacation","Standalone."]],
+"rwrb":[["Red, White and Royal Blue","Standalone."]],
+"heated-rivalry":[["Game Changers series","Six books. Heated Rivalry is book two."],["The Long Game","Shane and Ilya's sequel."]],
+"haunting-adeline":[["Haunting Adeline","The stalking."],["Hunting Adeline","The rescue. Even darker."]],
+"alchemised":[["Alchemised","Standalone."]],
+"powerless":[["Powerless","The Purging Trials."],["Reckless","Kai hunts Paedyn."],["Fearless","The finale."]],
+"divine-rivals":[["Divine Rivals","Iris and Roman."],["Ruthless Vows","The finale."]]
+};

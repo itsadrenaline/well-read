@@ -25,7 +25,7 @@ Set `TRENDS.updated` to today's date (YYYY-MM-DD).
 - `status` is `"out"` once the date has passed, `"month"` for this month with no exact day, otherwise `"soon"`.
 - Drop releases that came out more than 60 days ago.
 - Link a release to a shelf book with `book:"<id>"` only when that id exists.
-- `NEWBOOKS`: add a book only if it is clearly big (bestseller list, viral, or a top Goodreads list). Up to 3 per week, 15 total; drop the oldest past that. Use only these trope ids: etl mates bed slow prox touch who shadow grey found first grump marriage hidden trials fake dark. Never add a book already on the shelf.
+- New big books (bestseller list, viral, or a top Goodreads list): do not add one-line entries. Add them to the top of `BACKLOG.md` under "On her shelf", and the daily briefs task will write their full briefs. Leave `NEWBOOKS` alone except to remove a book once it has a full brief. Never add a book already on the shelf.
 - Leave out any book whose main characters are under 18 and that has sexual content. Dark books with adult leads are fine; say in the one-liner when content warnings matter.
 - Write for a man catching up on what his partner reads: plain, short, warm, a little funny. Never say "men" or "husbands" on the page.
 - Plain ASCII only. No emojis. No em dashes.
@@ -33,6 +33,7 @@ Set `TRENDS.updated` to today's date (YYYY-MM-DD).
 
 ## Check, commit, push
 
+0. `node scripts/check.js` must print `ok` and `ascii ok`.
 1. `node -e "require('vm').runInNewContext(require('fs').readFileSync('public/trends.js','utf8'))"` must pass.
 2. Grep `public/trends.js` for any character outside ASCII. There must be none.
 3. Commit to `main` with a message like `What's new: week of Dec 7 (3 releases, 1 new book)` and push.

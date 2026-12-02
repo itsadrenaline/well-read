@@ -114,6 +114,7 @@ function stageArt(tpl,o){
     s+=fig({head:[148,58],sh:[148,80],hip:[148,132],k1:[146,162],f1:[144,188],k2:[152,162],f2:[154,188],arms:[[[136,100],[122,110]]]},HIM);
     if(o.water) s+='<path d="M0 126c10-6 20-6 30 0s20 6 30 0 20-6 30 0 20 6 30 0 20-6 30 0 20 6 30 0 20-6 30 0 20 6 30 0V200H0Z" fill="#5CA8FF" opacity=".34"/><path d="M0 126c10-6 20-6 30 0s20 6 30 0 20-6 30 0 20 6 30 0 20-6 30 0 20 6 30 0 20-6 30 0 20 6 30 0" stroke="#5CA8FF" stroke-width="2.500" fill="none"/>';
   }
+  if(!s&&typeof MOVES!=="undefined"){for(var i=0;i<MOVES.length;i++){if(MOVES[i].id===tpl)return MOVES[i].art;}}
   return s;
 }
 var STAGE={

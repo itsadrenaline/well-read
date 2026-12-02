@@ -163,6 +163,11 @@ details p{margin:10px 0 0;max-width:65ch}
 .stage li{display:grid;grid-template-columns:26px 1fr;gap:8px;counter-increment:s}
 .stage li::before{content:counter(s);width:24px;height:24px;border-radius:50%;background:var(--amber);color:#2A1900;font-weight:700;font-size:13px;display:grid;place-items:center}
 @media (min-width:760px){.stage{grid-template-columns:minmax(0,340px) 1fr}}
+.ser{margin:0;padding:0 0 0 18px;display:grid;gap:8px;border-left:2px solid var(--amber)}
+.ser li{display:grid;gap:2px;padding-left:6px}
+.ser li::marker{color:var(--amber);font-weight:700}
+.ser b{font-weight:600}
+.ser span{color:var(--muted);font-size:14px}
 .say{font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.1;margin:0}
 .say small{display:block;font-family:var(--display);font-style:normal;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--rose)}
 
@@ -282,6 +287,7 @@ footer p{max-width:65ch;margin:0 0 8px}
 
 <script src="books.js"></script>
 <script src="diagrams.js"></script>
+<script src="books2.js"></script>
 <script src="trends.js"></script>
 <script>
 var ICON = {
@@ -439,9 +445,9 @@ var RECS = {
 var PAL=[["#7A1E2C","#FF7A45"],["#2B1B6B","#9D7BFF"],["#0F4C5C","#3FD0B6"],["#6B1B4E","#FF5C8A"],["#5A3B0A","#FFB547"],["#1B3A6B","#5CA8FF"]];
 
 var ALIAS={gild:"gild glint gleam glow gold goldfinch plated prisoner","fourth-wing":"empyrean iron flame onyx storm",acotar:"acotar mist and fury wings and ruin silver flames splintered harmony forgotten melody","throne-of-glass":"heir of fire kingdom of ash assassins blade crown of midnight queen of shadows empire of storms tower of dawn","crescent-city":"house of earth and blood","blood-and-ash":"fbaa flesh and fire",quicksilver:"brimstone fae and alchemy","dire-bound":"fury bound ruin bound wolves of ruin","anathema":"eldritch eating woods","bloodwing":"bond that burns wings that bind bloodwing academy","book-of-azrael":"throne of broken gods gods and monsters","wings-of-life":"scales of flame dragonbound","hollow":"lightwing crown of hearts and chaos","kissed-gods":"blessed by the damned eternal wars","phantasma":"enchantra wicked games","knight-moth":"knave and the moon stonewater","shield-of-sparrows":"rites of the starling","conform":"beneath reform",serpent:"crowns of nyaxia ashes and the star-cursed king","moon-hatched":"moonfall ballad of falling dragons","bridge-kingdom":"traitor queen",zodiac:"the awakening",icebreaker:"maple hills wildfire daydream","never-got-over":"knockemout","twisted-love":"twisted games hate lies",powerless:"reckless fearless",wicked:"kingdom of the cursed feared",bride:"mate","one-dark-window":"two twisted crowns shepherd king",flawless:"chestnut springs","done-dusted":"rebel blue ranch","touch-of-darkness":"hades persephone","broken-heart":"ballad of never after","no-worlds":"war of lost hearts","alchemised":"manacled"};
-BOOKS.forEach(function(b){b.full=true;b.genre=b.g||"f";b.tr=EXTRA[b.id].tr;});
+BOOKS.forEach(function(b){b.full=true;b.genre=b.g||"f";b.tr=b.tr||(EXTRA[b.id]&&EXTRA[b.id].tr)||[];if(b.stage)STAGE[b.id]=b.stage;if(b.recs)RECS[b.id]=b.recs;if(b.ser)SERIES[b.id]=b.ser;});
 if(window.NEWBOOKS) NEWBOOKS.forEach(function(q){if(!QUICK.some(function(x){return x[0]===q[0];})) QUICK.push(q.concat([true]));});
-QUICK.forEach(function(q){BOOKS.push({id:q[0],t:q[1],a:q[2],heat:q[3],genre:q[4],tr:q[5].filter(function(k){return TROPES[k];}),tldr:q[6],full:false,fresh:!!q[7]});});
+QUICK.forEach(function(q){if(BOOKS.some(function(b){return b.id===q[0];}))return;BOOKS.push({id:q[0],t:q[1],a:q[2],heat:q[3],genre:q[4],tr:q[5].filter(function(k){return TROPES[k];}),tldr:q[6],full:false,fresh:!!q[7]});});
 var byId={}; BOOKS.forEach(function(b,i){byId[b.id]=b;b.c=PAL[i%PAL.length];});
 
 /* deck */
@@ -488,8 +494,8 @@ function fetchCovers(){
   next(); next(); next();
 }
 function buyHTML(b){
-  var q=encodeURIComponent((b.ct||b.t)+" "+b.a);
-  return '<div class="buy"><a class="btn amber" target="_blank" rel="noopener" href="https://www.amazon.com/s?k='+q+'">Buy on Amazon</a><a class="btn ghost" target="_blank" rel="noopener" href="https://bookshop.org/search?keywords='+q+'">Buy on Bookshop</a></div>';
+  var q=encodeURIComponent((b.ct||b.t)+" "+b.a), t=encodeURIComponent(b.ct||b.t);
+  return '<div class="buy"><span class="label" style="align-self:center">Listen</span><a class="btn ghost" target="_blank" rel="noopener" href="https://www.audible.com/search?keywords='+q+'">Audible</a><a class="btn ghost" target="_blank" rel="noopener" href="https://www.overdrive.com/search?q='+t+'">Libby</a><a class="btn ghost" target="_blank" rel="noopener" href="https://www.hoopladigital.com/search?q='+t+'&scope=everything">Hoopla</a></div><div class="buy"><span class="label" style="align-self:center">Buy</span><a class="btn amber" target="_blank" rel="noopener" href="https://www.amazon.com/s?k='+q+'">Buy on Amazon</a><a class="btn ghost" target="_blank" rel="noopener" href="https://bookshop.org/search?keywords='+q+'">Buy on Bookshop</a></div>';
 }
 
 function renderKinds(){
@@ -582,9 +588,10 @@ function renderBrief(){
   html+='<div class="block">'+h3("scene","Scenes she is thinking about","var(--teal)")+'<ul class="pair">'+b.scenes.map(function(s){return '<li><b>'+esc(s[0])+'</b>'+esc(s[1])+'</li>';}).join("")+'</ul></div>';
   html+='<div class="block">'+h3("role","Tonight","#FF8A5C")+'<ul class="pair">'+b.roles.map(function(s){return '<li><b>'+esc(s[0])+'</b>'+esc(s[1])+'</li>';}).join("")+'</ul></div>';
   html+='</div>';
+  if(SERIES[b.id]) html+='<div class="block"><h3>The whole series, in order</h3><ol class="ser">'+SERIES[b.id].map(function(x){return '<li><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></li>';}).join("")+'</ol></div>';
   var st=STAGE[b.id];
   if(st) html+='<div class="block">'+h3("move","Stage the scene: "+esc(st.t),"var(--violet)")+'<div class="stage"><svg class="dia" viewBox="0 0 240 200" role="img" aria-label="Diagram of '+esc(st.t)+'">'+GROUND+stageArt(st.tpl,st.o)+'</svg><div class="body"><ol>'+st.steps.map(function(x){return '<li><span>'+esc(x)+'</span></li>';}).join("")+'</ol><p class="say"><small>Say</small>'+esc(st.say)+'</p></div></div></div>';
-  html+='<details><summary>The twist (spoiler). Open only if she is past book one.</summary><p>'+esc(b.twist)+'</p></details>';
+  if(b.twist) html+='<details><summary>The twist (spoiler). Open only if she is past book one.</summary><p>'+esc(b.twist)+'</p></details>';
   if(RECS[b.id]) html+='<div class="block"><h3>If she loved this, tell her about</h3><p class="note" style="margin:0 0 10px">Your line: "I keep hearing good things about this one. It sounds like your kind of book."</p><div class="recs">'+RECS[b.id].map(function(r){return recBtn(r[0],r[1]);}).join("")+'</div></div>';
   el.innerHTML=html;
 }
