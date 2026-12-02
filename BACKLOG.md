@@ -4,11 +4,6 @@ Work top to bottom. Remove a line once its full brief is in `public/books2.js`. 
 
 ## On her shelf (do these first)
 
-- wolf-crown | The Wolf and the Crown of Blood | Elizabeth May
-- daggermouth | Daggermouth | H.M. Wolfe
-- sweetest-fiend | The Sweetest Fiend | Raven Kennedy
-- bloodwing | On Wings of Blood | Briar Boleyn
-- anathema | Anathema | Keri Lake
 - nocticadia | Nocticadia | Keri Lake
 - wings-of-life | Wings of Life | Meghan Le Fay
 - firebird | Firebird | Juliette Cross
