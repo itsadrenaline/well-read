@@ -4,11 +4,6 @@ Work top to bottom. Remove a line once its full brief is in `public/books2.js`. 
 
 ## On her shelf (do these first)
 
-- nocticadia | Nocticadia | Keri Lake
-- wings-of-life | Wings of Life | Meghan Le Fay
-- firebird | Firebird | Juliette Cross
-- blood-bound-eh | Blood Bound | Ellis Hunter
-- vow-vengeance | A Vow in Vengeance | Jaclyn Rodriguez
 - hollow | Hollow | Caroline Peckham and Susanne Valenti
 - poet-empress | The Poet Empress | Shen Tao
 - conform | Conform | Ariel Sullivan
