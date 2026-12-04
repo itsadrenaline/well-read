@@ -6,7 +6,7 @@
 <title>Fourth Wingman: she is 400 pages deep, catch up in four minutes</title>
 <meta name="description" content="The book she is reading, in four minutes. Short versions, names to say right, lines, dinner questions and moves from the biggest BookTok romantasy books.">
 <link rel="canonical" href="https://fourthwingman.com/">
-<meta name="theme-color" content="#140D0E">
+<meta name="theme-color" content="#120E1F">
 <link rel="icon" href="brand/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
@@ -24,14 +24,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=Barlow:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <style>
-/* Fourth Wingman. A playbook at night in the brand's crimson and gold. Moving bookshelf up top, then
-   four color-coded rooms: the deck (crimson), the shelf (gold), the moves (blush), the tropes (jade).
-   Variable names are kept from the first build so the scripts below still work. */
+/* Fourth Wingman (formerly Well Read). Layout idea: a playbook at night. Moving sky up top, then four color-coded rooms:
+   the deck (rose), the shelf (amber), the moves (violet), the tropes (teal). One committed dark world. */
 :root{
   color-scheme:dark;
-  --bg:#140D0E; --surface:#1F1517; --surface2:#2B1D1F; --ink:#F7EFE7; --muted:#BDA9A2; --line:#45302F;
-  --rose:#EE5257; --amber:#EDBE62; --teal:#5CC3A2; --violet:#F2A38A;
-  --crimson:#B81F27; --gold-deep:#B07A2A;
+  --bg:#120E1F; --surface:#1C1730; --surface2:#271F42; --ink:#F4EFF8; --muted:#AEA3C4; --line:#3A3058;
+  --rose:#FF5C8A; --amber:#FFB547; --teal:#3FD0B6; --violet:#A98BFF;
   --display:"Antonio","Arial Narrow",Impact,sans-serif;
   --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
   --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
@@ -46,25 +44,25 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 
 /* hero */
-.hero{position:relative;overflow:hidden;min-height:520px;display:flex;flex-direction:column;background:#0B0707}
+.hero{position:relative;overflow:hidden;min-height:520px;display:flex;flex-direction:column;background:#0B0710}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
 .hero video.on{opacity:1}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(12,7,7,.9) 0,rgba(12,7,7,.55) 70px,rgba(12,7,7,0) 150px),linear-gradient(to top,var(--bg) 4%,rgba(20,13,14,.78) 38%,rgba(20,13,14,.15) 72%,rgba(20,13,14,.35));pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(11,7,16,.9) 0,rgba(11,7,16,.55) 70px,rgba(11,7,16,0) 150px),linear-gradient(to top,var(--bg) 4%,rgba(18,14,31,.78) 38%,rgba(18,14,31,.15) 72%,rgba(18,14,31,.35));pointer-events:none}
 .hero .wrap{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;flex:1}
 .top{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:12px}
-.mark{display:block;line-height:0;filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
+.mark{display:block;line-height:0;filter:drop-shadow(0 2px 10px rgba(0,0,0,.6))}
 .mark img{height:50px;width:auto;display:block}
 .nav{display:flex;gap:14px;font-weight:600;font-size:14px}
 .nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
 .nav a:hover{border-color:var(--amber)}
 .hero-copy{margin-top:auto;padding:150px 0 26px}
-.hero h1{font-size:clamp(46px,13vw,104px);text-shadow:0 2px 24px rgba(12,6,6,.6)}
+.hero h1{font-size:clamp(46px,13vw,104px);text-shadow:0 2px 24px rgba(10,6,25,.6)}
 .hero h1 em{font-family:var(--serif);font-style:italic;font-weight:500;text-transform:none;color:var(--amber);letter-spacing:-.01em;display:block}
-.hero p{max-width:50ch;margin:14px 0 18px;font-size:17px;color:#EEE3DC}
+.hero p{max-width:50ch;margin:14px 0 18px;font-size:17px;color:#E4DCEF}
 .cta{display:flex;flex-wrap:wrap;gap:10px}
-.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:600;font-size:16px;min-height:48px;background:var(--rose);color:#1A0507;text-decoration:none;display:inline-flex;align-items:center}
-.btn.ghost{background:rgba(20,13,14,.45);color:var(--ink);border:1.5px solid #8A6A62}
+.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:600;font-size:16px;min-height:48px;background:var(--rose);color:#22071A;text-decoration:none;display:inline-flex;align-items:center}
+.btn.ghost{background:rgba(18,14,31,.45);color:var(--ink);border:1.5px solid #7B6FA0}
 .btn.amber{background:var(--amber);color:#2A1900}
 
 section{padding:40px 0 0}
@@ -81,7 +79,7 @@ select,input[type=search]{font:inherit;font-weight:500;color:var(--ink);backgrou
 /* deck */
 .deckgrid{display:grid;gap:16px}
 .controls{display:grid;gap:10px;align-content:start}
-.deal{background:linear-gradient(150deg,var(--surface2),#221416);border:1.5px solid var(--line);border-radius:18px;padding:22px 20px 20px;position:relative;overflow:hidden;min-height:290px;display:flex}
+.deal{background:linear-gradient(150deg,var(--surface2),#1A1230);border:1.5px solid var(--line);border-radius:18px;padding:22px 20px 20px;position:relative;overflow:hidden;min-height:290px;display:flex}
 .deal::before{content:"";position:absolute;inset:0 auto 0 0;width:8px;background:var(--stripe,var(--rose))}
 .deal::after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:var(--stripe,var(--rose));opacity:.13}
 .inner{display:flex;flex-direction:column;gap:12px;flex:1;position:relative;z-index:1}
@@ -90,7 +88,7 @@ select,input[type=search]{font:inherit;font-weight:500;color:var(--ink);backgrou
 .from{font-size:14px;color:var(--muted)}
 .deal .text{font-size:clamp(24px,6.2vw,34px);line-height:1.18;font-weight:500;text-wrap:balance}
 .deal .text.serif{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(30px,8vw,44px);line-height:1.08}
-.deal .how{color:#E3D4CC;font-size:15px;max-width:56ch}
+.deal .how{color:#D3C9E4;font-size:15px;max-width:56ch}
 .acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;padding-top:6px}
 .deal.flip .inner{animation:deal .38s ease}
 @keyframes deal{from{transform:translateY(14px) rotate(-1.2deg);opacity:.2}to{transform:none;opacity:1}}
@@ -108,7 +106,7 @@ select,input[type=search]{font:inherit;font-weight:500;color:var(--ink);backgrou
 .cv .ttl{font-weight:600;font-size:13px;line-height:1.2}
 .cv .meta{display:flex;justify-content:space-between;align-items:center;gap:4px}
 .tag{font-family:var(--display);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:1px 6px;border-radius:999px;background:var(--amber);color:#2A1900}
-.tag.r{background:var(--rose);color:#1A0507}
+.tag.r{background:var(--rose);color:#22071A}
 .tag.t{background:var(--teal);color:#042A22}
 .heat{display:inline-flex;gap:1px}
 .heat svg{width:13px;height:13px;fill:var(--line)}
@@ -124,7 +122,7 @@ select,input[type=search]{font:inherit;font-weight:500;color:var(--ink);backgrou
 .buy{display:flex;flex-wrap:wrap;gap:8px}
 .buy .btn{min-height:44px;padding:10px 14px;font-size:15px}
 .reading{border:1.5px solid var(--ink);background:transparent;border-radius:12px;padding:10px 14px;font-weight:600;min-height:44px}
-.reading[aria-pressed="true"]{background:var(--rose);border-color:var(--rose);color:#1A0507}
+.reading[aria-pressed="true"]{background:var(--rose);border-color:var(--rose);color:#22071A}
 .tropes-row{display:flex;flex-wrap:wrap;gap:6px}
 .tchip{border:1.5px solid var(--teal);color:var(--teal);background:transparent;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600;min-height:34px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
@@ -162,12 +160,12 @@ details p{margin:10px 0 0;max-width:65ch}
 .rec .cover b{font-size:10px}
 .rec .cover small,.rec .cover svg{display:none}
 .rec strong{display:block}
-.rec span{color:#E3D4CC;font-size:14px}
+.rec span{color:#D3C9E4;font-size:14px}
 
 /* moves */
 .moves{display:grid;gap:14px}
 .move{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;display:grid;align-content:start}
-.move svg.dia{width:100%;height:auto;display:block;background:radial-gradient(120% 90% at 50% 100%,#4A1E22 0%,#221416 70%)}
+.move svg.dia{width:100%;height:auto;display:block;background:radial-gradient(120% 90% at 50% 100%,#3A2470 0%,#1D1538 70%)}
 .move .body{padding:14px 16px 18px;display:grid;gap:10px}
 .move h3{font-size:28px;color:var(--violet)}
 .move .where{color:var(--muted);font-size:14px;margin:0}
@@ -175,7 +173,7 @@ details p{margin:10px 0 0;max-width:65ch}
 .move li{display:grid;grid-template-columns:26px 1fr;gap:8px;counter-increment:s}
 .move li::before{content:counter(s);width:24px;height:24px;border-radius:50%;background:var(--amber);color:#2A1900;font-weight:700;font-size:13px;display:grid;place-items:center}
 .stage{display:grid;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface2)}
-.stage svg.dia{width:100%;height:auto;display:block;background:radial-gradient(120% 90% at 50% 100%,#4A1E22 0%,#221416 70%)}
+.stage svg.dia{width:100%;height:auto;display:block;background:radial-gradient(120% 90% at 50% 100%,#3A2470 0%,#1D1538 70%)}
 .stage .body{padding:14px 16px 16px;display:grid;gap:12px;align-content:center}
 .stage ol{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:s}
 .stage li{display:grid;grid-template-columns:26px 1fr;gap:8px;counter-increment:s}
@@ -220,7 +218,7 @@ footer p{max-width:65ch;margin:0 0 8px}
 footer .sign{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;border-top:1.5px solid var(--line);padding-top:24px;margin-bottom:18px}
 footer .sign img{width:200px;height:auto;display:block}
 footer .sign p{margin:0;color:var(--ink);font-size:16px}
-footer .sign span{display:block;color:var(--amber);font-family:var(--display);font-weight:600;letter-spacing:.06em;font-size:15px}
+footer .sign span{display:block;color:var(--rose);font-family:var(--display);font-weight:600;letter-spacing:.06em;font-size:15px}
 @media (min-width:760px){
   .mark img{height:64px}
   .hero{min-height:640px}
@@ -244,7 +242,7 @@ footer .sign span{display:block;color:var(--amber);font-family:var(--display);fo
   <video id="heroVid" muted loop playsinline autoplay aria-hidden="true"></video>
   <div class="wrap">
     <div class="top">
-      <a class="mark" href="#" aria-label="Fourth Wingman, back to top"><img src="brand/fourthwingman.svg" alt="Fourth Wingman" width="129" height="46"></a>
+      <a class="mark" href="#" aria-label="Fourth Wingman, back to top"><img src="brand/fourthwingman.svg" alt="Fourth Wingman" width="140" height="50"></a>
       <nav class="nav"><a href="#new">New</a><a href="#shelf">Shelf</a><a href="#moves">Moves</a><a href="#tropes">Tropes</a></nav>
     </div>
     <div class="hero-copy">
@@ -322,34 +320,34 @@ var ICON = {
   move:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="5" r="2.500"/><circle cx="17" cy="6" r="2.500"/><path d="M8 8v7l-2 6M8 15l2 6M8 10l5 2M17 9v6l-2 6M17 15l2 6M17 11l-4 1"/></svg>'
 };
 var KIND = {
-  line:{name:"A line", label:"Say this", color:"#EE5257"},
-  topic:{name:"A topic", label:"Ask her this", color:"#EDBE62"},
-  scene:{name:"A scene", label:"The scene she is thinking about", color:"#5CC3A2"},
-  role:{name:"A role", label:"Tonight", color:"#F2894B"},
-  move:{name:"A move", label:"Try this move", color:"#F2A38A"}
+  line:{name:"A line", label:"Say this", color:"#FF5C8A"},
+  topic:{name:"A topic", label:"Ask her this", color:"#FFB547"},
+  scene:{name:"A scene", label:"The scene she is thinking about", color:"#3FD0B6"},
+  role:{name:"A role", label:"Tonight", color:"#FF8A5C"},
+  move:{name:"A move", label:"Try this move", color:"#A98BFF"}
 };
 function crest(id){return CREST[id]?'<svg class="crest" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+CREST[id]+'</svg>':'';}
 function heat(n){var s='<span class="heat" role="img" aria-label="Heat '+n+' of 5">';for(var i=1;i<=5;i++){s+='<svg viewBox="0 0 16 16" class="'+(i<=n?'hot':'')+'" aria-hidden="true"><path d="M8 1c1 3 4 5 4 9a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 2 2 2-1-2-1-5 0-7z"/></svg>';}return s+'</span>';}
 var HEATWORD=["","Closed door","Mild","Open door","Very open door","Clear your evening"];
 
 var TROPES = {
-  etl:["Enemies to lovers","They start out wanting each other dead, or at least fired. The fun is watching the hate run out of excuses.","Every argument doubles as flirting, and the payoff feels earned.","#EE5257"],
-  mates:["Fated mates","Magic, biology or destiny has decided these two belong together. The story is them catching up to it.","Total certainty. He is never going to wonder if she is the one.","#F2A38A"],
-  bed:["One bed","A storm, a full inn, a mix-up. Two people who are not together yet have to share.","Forced closeness with a built-in excuse. Nobody had to make the first move.","#EDBE62"],
-  slow:["Slow burn","Hundreds of pages of glances and almosts before anything happens. Sometimes whole books.","Anticipation. A hand brushing a hand can carry a chapter.","#5CC3A2"],
-  prox:["Forced proximity","Roommates, shared missions, bodyguard duty, being chained together. They cannot get away from each other.","Small domestic moments. Who makes the coffee starts to matter.","#8FB6D9"],
-  touch:["Touch her and die","He is calm about everything except someone hurting her. Then he is very much not calm.","Being someone's one exception. Protection without being asked.","#F2894B"],
-  who:["Who did this to you?","She shows up hurt. He goes quiet, looks at the injury and asks one question in a low voice.","He notices, and he takes it personally.","#EE5257"],
-  shadow:["Shadow daddy","The dark, powerful, older love interest, often with literal shadow magic. Brooding in public, soft for her in private.","All that power, and he uses it to hold her bag.","#F2A38A"],
-  grey:["Morally grey","He has done bad things for reasons that almost hold up. Not a hero, not quite a villain.","He would never hurt her, and that line is the whole appeal.","#BDA9A2"],
-  found:["Found family","A crew of misfits who choose each other. Often funnier and warmer than the romance.","Belonging. Readers often love the friends as much as the couple.","#EDBE62"],
-  first:["He falls first","He is gone for her long before she notices, and usually harder.","Being wanted first, and patiently.","#F2894B"],
-  grump:["Grumpy and sunshine","One of them is a storm cloud. The other is relentlessly cheerful. Sunshine wins.","He is rude to everyone on earth except her.","#EDBE62"],
-  marriage:["Marriage of convenience","Married for an alliance, a treaty or a scheme. The feelings arrive late and at a bad time.","Commitment first, courtship second. Husband is already the job title.","#5CC3A2"],
-  hidden:["Hidden identity","Someone is not who they claim to be: a lost heir, a spy, a prince in disguise, a pen pal.","The reader knows before she does and gets to wait for the explosion.","#8FB6D9"],
-  trials:["Deadly trials","A tournament, an academy or a game where losing means dying. Alliances are risky.","High stakes make every small kindness enormous.","#EE5257"],
-  fake:["Fake dating","They pretend to be together for a practical reason. The pretending stops being pretend.","All the couple behavior, with deniability.","#5CC3A2"],
-  dark:["Dark romance","Heavier material: captivity, war, cruelty, damaged people. Not for every reader.","Catharsis and intensity. Ask her about content warnings before you gift one.","#BDA9A2"]
+  etl:["Enemies to lovers","They start out wanting each other dead, or at least fired. The fun is watching the hate run out of excuses.","Every argument doubles as flirting, and the payoff feels earned.","#FF5C8A"],
+  mates:["Fated mates","Magic, biology or destiny has decided these two belong together. The story is them catching up to it.","Total certainty. He is never going to wonder if she is the one.","#A98BFF"],
+  bed:["One bed","A storm, a full inn, a mix-up. Two people who are not together yet have to share.","Forced closeness with a built-in excuse. Nobody had to make the first move.","#FFB547"],
+  slow:["Slow burn","Hundreds of pages of glances and almosts before anything happens. Sometimes whole books.","Anticipation. A hand brushing a hand can carry a chapter.","#3FD0B6"],
+  prox:["Forced proximity","Roommates, shared missions, bodyguard duty, being chained together. They cannot get away from each other.","Small domestic moments. Who makes the coffee starts to matter.","#5CA8FF"],
+  touch:["Touch her and die","He is calm about everything except someone hurting her. Then he is very much not calm.","Being someone's one exception. Protection without being asked.","#FF8A5C"],
+  who:["Who did this to you?","She shows up hurt. He goes quiet, looks at the injury and asks one question in a low voice.","He notices, and he takes it personally.","#FF5C8A"],
+  shadow:["Shadow daddy","The dark, powerful, older love interest, often with literal shadow magic. Brooding in public, soft for her in private.","All that power, and he uses it to hold her bag.","#A98BFF"],
+  grey:["Morally grey","He has done bad things for reasons that almost hold up. Not a hero, not quite a villain.","He would never hurt her, and that line is the whole appeal.","#AEA3C4"],
+  found:["Found family","A crew of misfits who choose each other. Often funnier and warmer than the romance.","Belonging. Readers often love the friends as much as the couple.","#FFB547"],
+  first:["He falls first","He is gone for her long before she notices, and usually harder.","Being wanted first, and patiently.","#FF8A5C"],
+  grump:["Grumpy and sunshine","One of them is a storm cloud. The other is relentlessly cheerful. Sunshine wins.","He is rude to everyone on earth except her.","#FFB547"],
+  marriage:["Marriage of convenience","Married for an alliance, a treaty or a scheme. The feelings arrive late and at a bad time.","Commitment first, courtship second. Husband is already the job title.","#3FD0B6"],
+  hidden:["Hidden identity","Someone is not who they claim to be: a lost heir, a spy, a prince in disguise, a pen pal.","The reader knows before she does and gets to wait for the explosion.","#5CA8FF"],
+  trials:["Deadly trials","A tournament, an academy or a game where losing means dying. Alliances are risky.","High stakes make every small kindness enormous.","#FF5C8A"],
+  fake:["Fake dating","They pretend to be together for a practical reason. The pretending stops being pretend.","All the couple behavior, with deniability.","#3FD0B6"],
+  dark:["Dark romance","Heavier material: captivity, war, cruelty, damaged people. Not for every reader.","Catharsis and intensity. Ask her about content warnings before you gift one.","#AEA3C4"]
 };
 
 var EXTRA = {
@@ -466,7 +464,7 @@ var RECS = {
   "divine-rivals":[["one-dark-window","Moody, lyrical and low on heat."],["knight-moth","Same quiet, lovely ache."],["people-we-meet","Two people in love for years before they say it."]],
   "twisted-love":[["king-of-wrath","Same author, an arranged engagement between two rich families."],["never-got-over","Another grump, and a lot funnier."],["love-hypothesis","A cold man who is soft for one person, minus the revenge."]]
 };
-var PAL=[["#7A1E2C","#FF7A45"],["#4A2A10","#E9A55B"],["#0F4C5C","#5CC3A2"],["#6B1B24","#EE5257"],["#5A3B0A","#EDBE62"],["#1B3346","#8FB6D9"]];
+var PAL=[["#7A1E2C","#FF7A45"],["#2B1B6B","#9D7BFF"],["#0F4C5C","#3FD0B6"],["#6B1B4E","#FF5C8A"],["#5A3B0A","#FFB547"],["#1B3A6B","#5CA8FF"]];
 
 var ALIAS={gild:"gild glint gleam glow gold goldfinch plated prisoner","fourth-wing":"empyrean iron flame onyx storm",acotar:"acotar mist and fury wings and ruin silver flames splintered harmony forgotten melody","throne-of-glass":"heir of fire kingdom of ash assassins blade crown of midnight queen of shadows empire of storms tower of dawn","crescent-city":"house of earth and blood","blood-and-ash":"fbaa flesh and fire",quicksilver:"brimstone fae and alchemy","dire-bound":"fury bound ruin bound wolves of ruin","anathema":"eldritch eating woods","bloodwing":"bond that burns wings that bind bloodwing academy","book-of-azrael":"throne of broken gods gods and monsters","wings-of-life":"scales of flame dragonbound","hollow":"lightwing crown of hearts and chaos","kissed-gods":"blessed by the damned eternal wars","phantasma":"enchantra wicked games","knight-moth":"knave and the moon stonewater","shield-of-sparrows":"rites of the starling","conform":"beneath reform",serpent:"crowns of nyaxia ashes and the star-cursed king","moon-hatched":"moonfall ballad of falling dragons","bridge-kingdom":"traitor queen",zodiac:"the awakening",icebreaker:"maple hills wildfire daydream","never-got-over":"knockemout","twisted-love":"twisted games hate lies",powerless:"reckless fearless",wicked:"kingdom of the cursed feared",bride:"mate","one-dark-window":"two twisted crowns shepherd king",flawless:"chestnut springs","done-dusted":"rebel blue ranch","touch-of-darkness":"hades persephone","broken-heart":"ballad of never after","no-worlds":"war of lost hearts","alchemised":"manacled"};
 BOOKS.forEach(function(b){b.full=true;b.genre=b.g||"f";b.tr=b.tr||(EXTRA[b.id]&&EXTRA[b.id].tr)||[];if(b.stage)STAGE[b.id]=b.stage;if(b.recs)RECS[b.id]=b.recs;if(b.ser)SERIES[b.id]=b.ser;});
@@ -547,7 +545,7 @@ function pool(){
 function deal(animate){
   var p=pool(), box=document.getElementById("deal"), inner=document.getElementById("dealInner");
   if(!p.length){
-    box.style.setProperty("--stripe","#EDBE62");
+    box.style.setProperty("--stripe","#FFB547");
     inner.innerHTML='<div class="kind">Nothing in that pile</div><div class="text">No cards of that kind for this pick yet.</div><div class="how">Switch to Anything, or choose a different book. Full briefs are marked on the shelf.</div>';
     return;
   }
@@ -610,7 +608,7 @@ function renderBrief(){
   html+='<div class="block">'+h3("line","Lines to borrow","var(--rose)")+'<ul class="lines"><li class="pet"><b>'+esc(b.pet[0])+'</b><br>'+esc(b.pet[1])+'</li>'+b.lines.map(function(l){return '<li>'+esc(l)+'</li>';}).join("")+'</ul><p class="note">Pet names come from the book. The lines are written in its spirit and are not quotations.</p></div>';
   html+='<div class="two">';
   html+='<div class="block">'+h3("scene","Scenes she is thinking about","var(--teal)")+'<ul class="pair">'+b.scenes.map(function(s){return '<li><b>'+esc(s[0])+'</b>'+esc(s[1])+'</li>';}).join("")+'</ul></div>';
-  html+='<div class="block">'+h3("role","Tonight","#F2894B")+'<ul class="pair">'+b.roles.map(function(s){return '<li><b>'+esc(s[0])+'</b>'+esc(s[1])+'</li>';}).join("")+'</ul></div>';
+  html+='<div class="block">'+h3("role","Tonight","#FF8A5C")+'<ul class="pair">'+b.roles.map(function(s){return '<li><b>'+esc(s[0])+'</b>'+esc(s[1])+'</li>';}).join("")+'</ul></div>';
   html+='</div>';
   if(SERIES[b.id]) html+='<div class="block"><h3>The whole series, in order</h3><ol class="ser">'+SERIES[b.id].map(function(x){return '<li><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></li>';}).join("")+'</ol></div>';
   var st=STAGE[b.id];
@@ -641,7 +639,7 @@ function renderNew(){
     return '<li class="'+(r.status==="out"?"out":"")+'"><span class="when">'+esc(when(r.date))+'<span>'+lab+'</span></span><b>'+esc(r.t)+'</b><small>'+esc(r.a)+'. '+esc(r.series)+'</small><p>'+esc(r.note)+'</p>'+
       (r.book&&byId[r.book]?'<button data-open="'+r.book+'">Catch up on '+esc(byId[r.book].t)+'</button>':'')+'</li>';
   }).join("");
-  document.getElementById("trendCards").innerHTML=TRENDS.trends.map(function(t){var c=TROPES[t.tr]?TROPES[t.tr][3]:"#5CC3A2";
+  document.getElementById("trendCards").innerHTML=TRENDS.trends.map(function(t){var c=TROPES[t.tr]?TROPES[t.tr][3]:"#3FD0B6";
     return '<article class="tcard" style="--tc:'+c+'"><h3>'+esc(t.h)+'</h3><p>'+esc(t.b)+'</p>'+(TROPES[t.tr]?'<button class="tchip" style="justify-self:start;border-color:'+c+';color:'+c+'" data-trope="'+t.tr+'">'+esc(TROPES[t.tr][0])+'</button>':'')+'</article>';}).join("");
   document.getElementById("talk").innerHTML=TRENDS.talk.map(function(q){return '<li>'+esc(q)+'</li>';}).join("");
 }
@@ -673,7 +671,7 @@ window.addEventListener("hashchange",function(){var id=location.hash.slice(1); i
 (function(){
   var cv=document.getElementById("sky"), ctx=cv.getContext("2d"), W=0,H=0,dpr=1, strip=null, S=0, lights=[], still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   var seed=7; function R(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}
-  var CLOTH=["#5B1220","#7A1E2C","#1B2A52","#243B6B","#123C36","#1F5A4C","#4A1B1E","#6B2426","#15131C","#2A2633","#8A5A14","#B07A1E","#0F4C5C","#6B1B3A","#E6DCC8","#3B2A1E","#8C2F1B","#3A2A1E"];
+  var CLOTH=["#5B1220","#7A1E2C","#1B2A52","#243B6B","#123C36","#1F5A4C","#3A1B4E","#57246B","#15131C","#2A2633","#8A5A14","#B07A1E","#0F4C5C","#6B1B3A","#E6DCC8","#3B2A1E","#8C2F1B","#2E1F5E"];
   var FOIL=["#F2D48A","#EAC36A","#F6E7C1","#D9B45A","#F3EDE0"];
   var TITLES=BOOKS.map(function(b){return [b.t,b.a.split(" and ")[0]];});
   function shade(x,y,w,h){
@@ -712,11 +710,11 @@ window.addEventListener("hashchange",function(){var id=location.hash.slice(1); i
     seed=7; lights=[];
     var rows=3, rowH=Math.max(170,H/2.45), plank=13; S=Math.max(1500,Math.ceil(W*1.8));
     strip=document.createElement("canvas");strip.width=S*dpr;strip.height=H*dpr;ctx2=strip.getContext("2d");ctx2.setTransform(dpr,0,0,dpr,0,0);
-    ctx2.fillStyle="#0B0707";ctx2.fillRect(0,0,S,H);
+    ctx2.fillStyle="#0B0710";ctx2.fillRect(0,0,S,H);
     var ti=0;
     for(var r=0;r<rows;r++){
       var top=r*rowH, base=top+rowH-plank;
-      var bg=ctx2.createLinearGradient(0,top,0,base);bg.addColorStop(0,"#0A0606");bg.addColorStop(1,"#1D120F");ctx2.fillStyle=bg;ctx2.fillRect(0,top,S,rowH);
+      var bg=ctx2.createLinearGradient(0,top,0,base);bg.addColorStop(0,"#07040A");bg.addColorStop(1,"#1D120F");ctx2.fillStyle=bg;ctx2.fillRect(0,top,S,rowH);
       var x=0;
       while(x<S){
         var w=24+R()*26, h=(rowH-plank)*(.66+R()*.26);
@@ -752,7 +750,7 @@ window.addEventListener("hashchange",function(){var id=location.hash.slice(1); i
     /* candle warmth from the right, with flicker */
     var fl=.82+.1*Math.sin(t*7.3)+.06*Math.sin(t*13.1+1), cx=W*.86, cy=H*.34;
     ctx.globalCompositeOperation="multiply";
-    var v=ctx.createRadialGradient(cx,cy,H*.1,cx,cy,Math.max(W,H)*1.05);v.addColorStop(0,"#FFE2B0");v.addColorStop(.45,"#B47A66");v.addColorStop(1,"#3E2420");ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
+    var v=ctx.createRadialGradient(cx,cy,H*.1,cx,cy,Math.max(W,H)*1.05);v.addColorStop(0,"#FFE2B0");v.addColorStop(.45,"#B47A66");v.addColorStop(1,"#4A3050");ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
     ctx.globalCompositeOperation="lighter";
     var c=ctx.createRadialGradient(cx,cy,0,cx,cy,H*.75);c.addColorStop(0,"rgba(255,170,80,"+(.30*fl)+")");c.addColorStop(1,"rgba(255,170,80,0)");ctx.fillStyle=c;ctx.fillRect(0,0,W,H);
     /* fairy lights */
