@@ -1,5 +1,5 @@
 /* the moves: side-view figures. J = [head, shoulder, hip, knee, foot, foot2, [armA elbow, hand], [armB elbow, hand]] */
-var HER="#FF5C8A", HIM="#FFB547";
+var HER="#EE5257", HIM="#EDBE62";
 function fig(j,col){
   var p=function(a){return a[0]+" "+a[1];}, s='<g stroke="'+col+'" fill="none" stroke-linecap="round" stroke-linejoin="round">';
   s+='<path stroke-width="9" d="M'+p(j.hip)+'L'+p(j.k1)+'L'+p(j.f1)+'M'+p(j.hip)+'L'+p(j.k2)+'L'+p(j.f2)+'"/>';
@@ -8,12 +8,12 @@ function fig(j,col){
   s+='</g><circle cx="'+j.head[0]+'" cy="'+j.head[1]+'" r="10" fill="'+col+'"/>';
   return s;
 }
-function pin(n,x,y){return '<circle cx="'+x+'" cy="'+y+'" r="9" fill="#120E1F" stroke="#FFB547" stroke-width="2"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#FFB547" font-family="sans-serif">'+n+'</text>';}
-var GROUND='<path d="M10 190H230" stroke="#5A4A8A" stroke-width="2" stroke-linecap="round"/>';
+function pin(n,x,y){return '<circle cx="'+x+'" cy="'+y+'" r="9" fill="#140D0E" stroke="#EDBE62" stroke-width="2"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#EDBE62" font-family="sans-serif">'+n+'</text>';}
+var GROUND='<path d="M10 190H230" stroke="#7A4A44" stroke-width="2" stroke-linecap="round"/>';
 var MOVES=[
 {id:"lean",t:"The lean",where:"Walls and doorframes, in nearly every book on the shelf.",
  steps:["Forearm on the wall above her shoulder. One arm only.","Stop a hand's width away. She closes the gap or she does not.","Leave one side open so she can walk off whenever she likes."],say:"Tell me to move and I will.",
- art:'<path d="M46 20V190" stroke="#5A4A8A" stroke-width="6" stroke-linecap="round"/>'+
+ art:'<path d="M46 20V190" stroke="#7A4A44" stroke-width="6" stroke-linecap="round"/>'+
   fig({head:[66,70],sh:[64,90],hip:[64,134],k1:[66,162],f1:[64,188],k2:[70,162],f2:[74,188],arms:[[[70,110],[76,126]]]},HER)+
   fig({head:[104,56],sh:[110,78],hip:[122,130],k1:[120,160],f1:[114,188],k2:[130,160],f2:[136,188],arms:[[[84,56],[52,44]],[[122,102],[120,124]]]},HIM)+
   pin(1,52,28)+pin(2,88,96)+pin(3,84,172)},
@@ -39,7 +39,7 @@ var MOVES=[
   pin(1,84,116)+pin(2,150,54)+pin(3,186,170)},
 {id:"back",t:"The hand on the back",where:"Through every door, across every crowded ballroom.",
  steps:["Open palm at the small of her back.","Guide, never push. Stay half a step behind her.","Take the hand away once she is through the door."],say:"After you.",
- art:'<path d="M176 190V36H222V190" stroke="#5A4A8A" stroke-width="5" fill="none" stroke-linejoin="round"/>'+
+ art:'<path d="M176 190V36H222V190" stroke="#7A4A44" stroke-width="5" fill="none" stroke-linejoin="round"/>'+
   fig({head:[86,56],sh:[84,78],hip:[84,130],k1:[90,160],f1:[84,188],k2:[80,160],f2:[94,188],arms:[[[100,100],[116,114]]]},HIM)+
   fig({head:[130,70],sh:[128,90],hip:[128,134],k1:[136,162],f1:[130,188],k2:[124,162],f2:[142,188],arms:[[[136,108],[146,122]]]},HER)+
   pin(1,112,134)+pin(2,62,104)+pin(3,198,22)}
@@ -47,14 +47,14 @@ var MOVES=[
 
 
 /* book-specific scenes: a few staged poses, dressed with props */
-var PROP="#5A4A8A", LIGHT="#F4EFF8";
+var PROP="#7A4A44", LIGHT="#F7EFE7";
 function stageArt(tpl,o){
   o=o||{}; var s="";
   if(tpl==="spar"){
     s+=fig({head:[84,74],sh:[86,94],hip:[80,138],k1:[92,162],f1:[96,188],k2:[70,164],f2:[60,188],arms:[[[104,98],[124,92]],[[92,112],[104,104]]]},HER);
     s+=fig({head:[162,60],sh:[160,82],hip:[168,134],k1:[156,160],f1:[150,188],k2:[180,162],f2:[190,188],arms:[[[146,94],[138,76]],[[152,102],[144,90]]]},HIM);
     if(o.blade) s+='<path d="M124 92L150 85" stroke="'+LIGHT+'" stroke-width="3.500" stroke-linecap="round"/><path d="M127 86L129 97" stroke="'+LIGHT+'" stroke-width="3" stroke-linecap="round"/>';
-    if(o.magic) s+='<circle cx="128" cy="90" r="9" fill="#3FD0B6" opacity=".85"/><circle cx="128" cy="90" r="16" fill="#3FD0B6" opacity=".25"/><circle cx="136" cy="74" r="7" fill="#FF8A5C" opacity=".85"/><circle cx="136" cy="74" r="13" fill="#FF8A5C" opacity=".25"/>';
+    if(o.magic) s+='<circle cx="128" cy="90" r="9" fill="#5CC3A2" opacity=".85"/><circle cx="128" cy="90" r="16" fill="#5CC3A2" opacity=".25"/><circle cx="136" cy="74" r="7" fill="#F2894B" opacity=".85"/><circle cx="136" cy="74" r="13" fill="#F2894B" opacity=".25"/>';
   }
   if(tpl==="wingcarry"){
     s+='<g fill="'+PROP+'" opacity=".95"><path d="M130 78C152 30 200 22 228 38 208 46 198 60 192 80 176 70 152 74 130 84Z"/><path d="M126 78C102 32 58 24 14 42 36 50 48 62 54 82 72 72 102 74 126 84Z"/></g>';
@@ -73,13 +73,13 @@ function stageArt(tpl,o){
     s+=fig({head:[100,84],sh:[100,104],hip:[100,146],k1:[92,152],f1:[92,186],k2:[110,152],f2:[110,186],arms:[[[92,122],[98,136]]]},HER);
     if(o.prop==="book") s+='<path d="M138 128l12-5 12 5v12l-12-5-12 5z" fill="'+LIGHT+'"/>';
     if(o.prop==="cups") s+='<rect x="143" y="126" width="11" height="13" rx="2" fill="'+LIGHT+'"/><rect x="93" y="128" width="11" height="13" rx="2" fill="'+LIGHT+'"/><path d="M146 122c0-4 4-4 4-8M96 124c0-4 4-4 4-8" stroke="'+LIGHT+'" stroke-width="1.500" fill="none" opacity=".6"/>';
-    if(o.prop==="tv") s+='<rect x="18" y="26" width="70" height="42" rx="5" fill="#3FD0B6" opacity=".85"/><rect x="18" y="26" width="70" height="42" rx="5" fill="none" stroke="'+PROP+'" stroke-width="4"/><path d="M90 50L130 70M90 60L112 96" stroke="#3FD0B6" stroke-width="2" opacity=".3"/>';
-    if(o.prop==="city") s+='<g fill="'+PROP+'"><rect x="10" y="40" width="22" height="60"/><rect x="36" y="22" width="18" height="78"/><rect x="58" y="52" width="26" height="48"/><rect x="170" y="30" width="20" height="70"/><rect x="194" y="48" width="34" height="52"/></g><g fill="#FFB547" opacity=".8"><rect x="16" y="50" width="4" height="4"/><rect x="40" y="34" width="4" height="4"/><rect x="46" y="60" width="4" height="4"/><rect x="176" y="44" width="4" height="4"/><rect x="204" y="60" width="4" height="4"/></g>';
+    if(o.prop==="tv") s+='<rect x="18" y="26" width="70" height="42" rx="5" fill="#5CC3A2" opacity=".85"/><rect x="18" y="26" width="70" height="42" rx="5" fill="none" stroke="'+PROP+'" stroke-width="4"/><path d="M90 50L130 70M90 60L112 96" stroke="#5CC3A2" stroke-width="2" opacity=".3"/>';
+    if(o.prop==="city") s+='<g fill="'+PROP+'"><rect x="10" y="40" width="22" height="60"/><rect x="36" y="22" width="18" height="78"/><rect x="58" y="52" width="26" height="48"/><rect x="170" y="30" width="20" height="70"/><rect x="194" y="48" width="34" height="52"/></g><g fill="#EDBE62" opacity=".8"><rect x="16" y="50" width="4" height="4"/><rect x="40" y="34" width="4" height="4"/><rect x="46" y="60" width="4" height="4"/><rect x="176" y="44" width="4" height="4"/><rect x="204" y="60" width="4" height="4"/></g>';
     if(o.prop==="moons") s+='<circle cx="52" cy="38" r="18" fill="'+LIGHT+'"/><circle cx="96" cy="22" r="8" fill="'+LIGHT+'" opacity=".8"/><circle cx="196" cy="34" r="11" fill="'+LIGHT+'" opacity=".8"/><circle cx="170" cy="14" r="4" fill="'+LIGHT+'" opacity=".6"/>';
   }
   if(tpl==="bench"){
     s+='<rect x="118" y="120" width="64" height="9" rx="3" fill="'+PROP+'"/><path d="M126 129V188M174 129V188" stroke="'+PROP+'" stroke-width="6" stroke-linecap="round"/>';
-    if(o.prop==="anvil") s+='<path d="M132 120v-8h-10l8-10h36v10h-8v8z" fill="'+LIGHT+'"/><path d="M128 110L112 84" stroke="'+LIGHT+'" stroke-width="4" stroke-linecap="round"/><rect x="104" y="76" width="16" height="10" rx="2" fill="'+LIGHT+'" transform="rotate(-30 112 81)"/><g fill="#FFB547"><circle cx="150" cy="90" r="2"/><circle cx="160" cy="80" r="1.500"/><circle cx="142" cy="78" r="1.500"/></g>';
+    if(o.prop==="anvil") s+='<path d="M132 120v-8h-10l8-10h36v10h-8v8z" fill="'+LIGHT+'"/><path d="M128 110L112 84" stroke="'+LIGHT+'" stroke-width="4" stroke-linecap="round"/><rect x="104" y="76" width="16" height="10" rx="2" fill="'+LIGHT+'" transform="rotate(-30 112 81)"/><g fill="#EDBE62"><circle cx="150" cy="90" r="2"/><circle cx="160" cy="80" r="1.500"/><circle cx="142" cy="78" r="1.500"/></g>';
     if(o.prop==="pot") s+='<path d="M136 120v-16h30v16z" fill="'+LIGHT+'"/><path d="M130 104h42" stroke="'+LIGHT+'" stroke-width="4" stroke-linecap="round"/><path d="M144 96c0-6 5-6 5-12M156 96c0-6 5-6 5-12" stroke="'+LIGHT+'" stroke-width="2" fill="none" opacity=".6"/>';
     s+=fig({head:[58,58],sh:[60,80],hip:[60,132],k1:[58,162],f1:[54,188],k2:[66,162],f2:[70,188],arms:[[[70,100],[76,120]]]},HIM);
     s+=fig({head:[98,72],sh:[100,92],hip:[98,136],k1:[96,164],f1:[92,188],k2:[104,164],f2:[108,188],arms:[[[114,104],[128,110]]]},HER);
@@ -90,8 +90,8 @@ function stageArt(tpl,o){
     s+='<path d="M112 110L176 100" stroke="'+LIGHT+'" stroke-width="3.500" stroke-linecap="round"/><path d="M124 102L126 116" stroke="'+LIGHT+'" stroke-width="3.500" stroke-linecap="round"/>';
   }
   if(tpl==="door"){
-    s+='<path d="M176 190V36H222V190" stroke="'+PROP+'" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M180 188V40H218V188Z" fill="#FFB547" opacity=".16"/>';
-    if(o.prop==="rose") s+='<path d="M120 188c0-12 4-22 2-34" stroke="#3FD0B6" stroke-width="3" fill="none"/><circle cx="122" cy="150" r="8" fill="#FF5C8A"/><circle cx="119" cy="148" r="4" fill="#B81D4A"/>';
+    s+='<path d="M176 190V36H222V190" stroke="'+PROP+'" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M180 188V40H218V188Z" fill="#EDBE62" opacity=".16"/>';
+    if(o.prop==="rose") s+='<path d="M120 188c0-12 4-22 2-34" stroke="#5CC3A2" stroke-width="3" fill="none"/><circle cx="122" cy="150" r="8" fill="#EE5257"/><circle cx="119" cy="148" r="4" fill="#B81F27"/>';
     if(o.prop==="letter") s+='<rect x="160" y="178" width="22" height="12" rx="1.500" fill="'+LIGHT+'"/><path d="M160 178l11 7 11-7" stroke="'+PROP+'" stroke-width="1.500" fill="none"/>';
     s+=fig({head:[150,58],sh:[150,80],hip:[150,132],k1:[148,162],f1:[144,188],k2:[154,162],f2:[158,188],arms:[[[164,92],[176,100]]]},HIM);
     s+=fig({head:[96,72],sh:[96,92],hip:[96,136],k1:[104,162],f1:[100,188],k2:[92,162],f2:[110,188],arms:[[[102,110],[110,126]]]},HER);
@@ -102,7 +102,7 @@ function stageArt(tpl,o){
     s+=fig({head:[172,74],sh:[170,96],hip:[172,148],k1:[150,150],f1:[150,188],k2:[152,152],f2:[154,188],arms:[[[154,114],[138,128]]]},HIM);
     if(o.prop==="cups") s+='<rect x="104" y="120" width="10" height="12" rx="2" fill="'+LIGHT+'"/><rect x="127" y="120" width="10" height="12" rx="2" fill="'+LIGHT+'"/><path d="M107 116c0-4 4-4 4-8M130 116c0-4 4-4 4-8" stroke="'+LIGHT+'" stroke-width="1.500" fill="none" opacity=".6"/>';
     if(o.prop==="cards") s+='<g fill="'+LIGHT+'"><rect x="102" y="118" width="9" height="13" rx="1.500" transform="rotate(-12 106 124)"/><rect x="114" y="117" width="9" height="13" rx="1.500"/><rect x="126" y="118" width="9" height="13" rx="1.500" transform="rotate(12 130 124)"/></g>';
-    if(o.prop==="jar") s+='<rect x="112" y="112" width="16" height="20" rx="3" fill="#FFB547"/><rect x="111" y="108" width="18" height="6" rx="2" fill="'+LIGHT+'"/>';
+    if(o.prop==="jar") s+='<rect x="112" y="112" width="16" height="20" rx="3" fill="#EDBE62"/><rect x="111" y="108" width="18" height="6" rx="2" fill="'+LIGHT+'"/>';
   }
   if(tpl==="lift"){
     s+='<g fill="'+LIGHT+'" opacity=".7"><circle cx="40" cy="120" r="1.500"/><circle cx="204" cy="110" r="2"/><circle cx="190" cy="30" r="1.500"/></g>';
@@ -112,7 +112,7 @@ function stageArt(tpl,o){
   if(tpl==="hands"){
     s+=fig({head:[98,72],sh:[98,92],hip:[98,136],k1:[96,164],f1:[94,188],k2:[102,164],f2:[104,188],arms:[[[110,106],[122,110]]]},HER);
     s+=fig({head:[148,58],sh:[148,80],hip:[148,132],k1:[146,162],f1:[144,188],k2:[152,162],f2:[154,188],arms:[[[136,100],[122,110]]]},HIM);
-    if(o.water) s+='<path d="M0 126c10-6 20-6 30 0s20 6 30 0 20-6 30 0 20 6 30 0 20-6 30 0 20 6 30 0 20-6 30 0 20 6 30 0V200H0Z" fill="#5CA8FF" opacity=".34"/><path d="M0 126c10-6 20-6 30 0s20 6 30 0 20-6 30 0 20 6 30 0 20-6 30 0 20 6 30 0 20-6 30 0 20 6 30 0" stroke="#5CA8FF" stroke-width="2.500" fill="none"/>';
+    if(o.water) s+='<path d="M0 126c10-6 20-6 30 0s20 6 30 0 20-6 30 0 20 6 30 0 20-6 30 0 20 6 30 0 20-6 30 0 20 6 30 0V200H0Z" fill="#8FB6D9" opacity=".34"/><path d="M0 126c10-6 20-6 30 0s20 6 30 0 20-6 30 0 20 6 30 0 20-6 30 0 20 6 30 0 20-6 30 0 20 6 30 0" stroke="#8FB6D9" stroke-width="2.500" fill="none"/>';
   }
   if(!s&&typeof MOVES!=="undefined"){for(var i=0;i<MOVES.length;i++){if(MOVES[i].id===tpl)return MOVES[i].art;}}
   return s;
