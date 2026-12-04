@@ -1,4 +1,6 @@
-# Well Read
+# Fourth Wingman
+
+Formerly Well Read. Brand files (logos, badge, icons, share image) live in `public/brand/`.
 
 Static site. Everything served lives in `public/`.
 
