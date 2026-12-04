@@ -4,12 +4,6 @@ Work top to bottom. Remove a line once its full brief is in `public/books2.js`. 
 
 ## On her shelf (do these first)
 
-- hollow | Hollow | Caroline Peckham and Susanne Valenti
-- poet-empress | The Poet Empress | Shen Tao
-- conform | Conform | Ariel Sullivan
-- because-killed | Because I Killed Him | Edith Birde
-- crystal-bloom | To Bleed a Crystal Bloom | Sarah A. Parker
-- rose-in-chains | Rose in Chains | Julie Soto
 - starside | Starside | Alex Aster (move it from NEWBOOKS in trends.js to a full brief)
 - outlander | Outlander | Diana Gabaldon
 
@@ -67,3 +61,7 @@ Spines from photos of her shelf. Search the title plus the visible author to con
 ## Also fill in
 
 - kissed-gods: the `twist` field is empty. Fill it once the ending is confirmed from a summary.
+
+## Skipped (rules)
+
+- poet-empress | The Poet Empress | Shen Tao: the heroine is 16 and the book has sexual abuse content, so no full brief per BRIEFS.md. The short entry is still on the site; decide whether to keep it.
