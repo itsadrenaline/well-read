@@ -28,5 +28,4 @@ var TRENDS = {
   ]
 };
 var NEWBOOKS = [
-  ["starside","Starside","Alex Aster",2,"f",["etl","trials"],"A new series from the author of Lightlark, and one of the year's most read romantasy launches."]
 ];

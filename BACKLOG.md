@@ -4,17 +4,12 @@ Work top to bottom. Remove a line once its full brief is in `public/books2.js`. 
 
 ## On her shelf (do these first)
 
-- starside | Starside | Alex Aster (move it from NEWBOOKS in trends.js to a full brief)
-- outlander | Outlander | Diana Gabaldon
+None left.
 
 ## On her shelf, not on the site yet (identify, then add a full brief with a new id)
 
 Spines from photos of her shelf. Search the title plus the visible author to confirm. Skip any that turn out to be non-romance or to have under-18 leads with sexual content.
 
-- Ashborne (?) | Greenwich and Lennox
-- Duskbound (?) | Greenwich and Lennox
-- The Ascended | Greenwich and Lennox
-- Between Tides and Thunder | Leena Kazak (?)
 - a spine between The Knave and the Moon and Dire Bound, possibly "...Shattered Bones"
 - The Wolf King (book 1) and The Night Prince (book 2), same series
 - Broken Souls and Bones | LJ Andrews
