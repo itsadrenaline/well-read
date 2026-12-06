@@ -10,13 +10,6 @@ None left.
 
 Spines from photos of her shelf. Search the title plus the visible author to confirm. Skip any that turn out to be non-romance or to have under-18 leads with sexual content.
 
-- a spine between The Knave and the Moon and Dire Bound, possibly "...Shattered Bones"
-- The Wolf King (book 1) and The Night Prince (book 2), same series
-- Broken Souls and Bones | LJ Andrews
-- Heir of Twisted Lies (?) | LJ Andrews (?)
-- Kiss of the Black Flame | Helen Scheuerer
-- Devour Me (?) | Emily Rath (?)
-- a book by Rachel Schneider (?)
 - A Forbidden Alchemy | Stacey McEwan
 - What Darkness Brings | author unknown
 - Heirs of the Shattered Veil (three spines in a stack)
@@ -60,3 +53,7 @@ Spines from photos of her shelf. Search the title plus the visible author to con
 ## Skipped (rules)
 
 - poet-empress | The Poet Empress | Shen Tao: the heroine is 16 and the book has sexual abuse content, so no full brief per BRIEFS.md. The short entry is still on the site; decide whether to keep it.
+
+## Could not identify
+
+- a spine between The Knave and the Moon and Dire Bound, possibly "...Shattered Bones": no romantasy title with those words found. Close candidates are The Scattered Bones (a dark fantasy romance) and Broken Souls and Bones (LJ Andrews, now briefed as broken-souls). Needs a clearer photo of the spine.
