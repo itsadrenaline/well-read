@@ -310,6 +310,7 @@ footer .sign span{display:block;color:var(--rose);font-family:var(--display);fon
 <script src="books.js"></script>
 <script src="diagrams.js"></script>
 <script src="books2.js"></script>
+<script src="books3.js"></script>
 <script src="trends.js"></script>
 <script>
 var ICON = {
@@ -384,11 +385,11 @@ var EXTRA = {
 /* id, title, author, heat, genre, tropes, one-liner */
 var QUICK = [
 ["dire-bound","Dire Bound","Sable Sorensen",4,"f",["etl","mates","touch","who","trials"],"A street fighter is bonded to a feral direwolf and thrown into deadly rider training under a cold, beautiful instructor. Vampires against wolves. Fury Bound is book two."],
-["poison-daughter","The Poison Daughter","Sheila Masterson",4,"f",["etl","marriage","prox","touch","who","dark"],"Every man Harlow kisses dies, and she uses that on abusive men. Then she is married off to the one man who survives her kiss. Standalone, dark, with a heroine near 30."],
+["poison-daughter","The Poison Daughter","Sheila Masterson",4,"f",["etl","marriage","prox","touch","who","dark"],"Every man Harlow kisses dies, and she uses that on abusers. Then she is married off to the one man who survives her kiss. Standalone, dark, with a heroine near 30."],
 ["wolf-crown","The Wolf and the Crown of Blood","Elizabeth May",5,"f",["etl","prox","grey","dark"],"A princess marked for death is hunted by an immortal assassin called the Wolf. Beauty and the Beast energy, the villain gets the girl, and it is very explicit."],
 ["sweetest-fiend","The Sweetest Fiend","Raven Kennedy",4,"f",["grey","bed"],"A Pied Piper retelling from the Plated Prisoner author. A half-fae, half-monster heroine, a morally grey man, and only one bed (and horse, and tent). Book one of a duology."],
 ["daggermouth","Daggermouth","H.M. Wolfe",3,"f",["etl","marriage","grey"],"Dark dystopian romance. A rebel is forced into a political marriage with a masked man from the ruling elite. A sequel is on the way."],
-["conform","Conform","Ariel Sullivan",2,"f",["hidden"],"In a far-future authoritarian state, an outcast woman who sorts old art for destruction ends up torn between two men and two sides of a rebellion. Beneath is a prequel."],
+["conform","Conform","Ariel Sullivan",2,"f",["hidden"],"In a far-future authoritarian state, an outcast woman who sorts old art for destruction ends up torn between two love interests and two sides of a rebellion. Beneath is a prequel."],
 ["poet-empress","The Poet Empress","Shen Tao",3,"f",["dark","hidden"],"A starving farm girl volunteers as a concubine to the heir of an empire where women are forbidden to read, then secretly learns poetry magic. Dark, with a long content warning list."],
 ["anathema","Anathema","Keri Lake",4,"f",["slow","dark","shadow"],"An outcast woman is drawn past a forbidden boundary into a hungry, haunted forest full of cursed souls and monsters. Gothic and creepy. Eldritch continues it."],
 ["nocticadia","Nocticadia","Keri Lake",4,"f",["dark","grey"],"Dark academia on a haunted island campus. Keri Lake's most-read book."],
@@ -409,12 +410,12 @@ var QUICK = [
 ["king-of-wrath","King of Wrath","Ana Huang",4,"c",["marriage","grump","etl"],"A billionaire is blackmailed into an engagement with a jewelry heiress he plans to get rid of. He does not get rid of her."],
 ["happy-place","Happy Place","Emily Henry",3,"c",["fake","prox"],"A couple who secretly broke up months ago have to share a bedroom on the yearly friends' trip and act like nothing has changed."],
 ["butcher-blackbird","Butcher and Blackbird","Brynne Weaver",4,"c",["dark","slow","first"],"Two serial killers who only hunt other killers meet for a yearly contest and slowly fall for each other. Somehow a romantic comedy."],
-["lights-out","Lights Out","Navessa Allen",4,"c",["dark","grey","first"],"A trauma nurse with a thing for masked men online gets noticed by one of them. Dark, but played for laughs more than fear."],
+["lights-out","Lights Out","Navessa Allen",4,"c",["dark","grey","first"],"A trauma nurse with a thing for masked strangers online gets noticed by one of them. Dark, but played for laughs more than fear."],
 ["pumpkin-spice","The Pumpkin Spice Cafe","Laurie Gilmore",2,"c",["grump","prox"],"A woman inherits a small-town cafe and keeps needing help from the gruff farmer who delivers the produce. Cozy and low stakes."],
 ["touch-of-darkness","A Touch of Darkness","Scarlett St. Clair",4,"f",["grey","shadow","prox"],"Hades and Persephone in a modern city. A journalism student loses a bet to the god of the dead and has to create life in the Underworld."],
 ["neon-gods","Neon Gods","Katee Robert",5,"f",["fake","grey","prox","touch"],"Hades and Persephone again, in a modern city without magic. She runs from an arranged marriage and makes a very public deal with him."],
 ["her-soul","Her Soul to Take","Harley Laroux",5,"f",["dark","grey","touch"],"A college student in a foggy Washington town attracts a demon who would rather keep her than collect her. Very dark and very explicit."],
-["ice-planet","Ice Planet Barbarians","Ruby Dixon",5,"f",["mates","prox","first"],"Women abducted by aliens crash on an ice planet full of large blue men who are extremely devoted. Exactly what it sounds like, and beloved."],
+["ice-planet","Ice Planet Barbarians","Ruby Dixon",5,"f",["mates","prox","first"],"Women abducted by aliens crash on an ice planet full of large blue aliens who are extremely devoted. Exactly what it sounds like, and beloved."],
 ["hurricane-wars","The Hurricane Wars","Thea Guanzon",2,"f",["etl","marriage","slow"],"A girl with light magic and the prince of the empire that hunts her kind are pushed into a political marriage."],
 ["sun-queen","Trial of the Sun Queen","Nisha Tuli",3,"f",["trials","hidden","etl"],"A prisoner is pulled out of a brutal jail and dropped into a contest to become the Sun King's queen, with no idea why she was chosen."],
 ["games-gods-play","The Games Gods Play","Abigail Owen",3,"f",["trials","slow","grey"],"Hades enters a cursed thief as his champion in the gods' deadly games for the throne of Olympus."],
@@ -456,8 +457,8 @@ var RECS = {
   "housemaid":[["verity","A secret manuscript and an ending people still fight about."],["butcher-blackbird","Killers, but funny and romantic."],["lights-out","Dark thrills with a romance on top."]],
   "book-lovers":[["people-we-meet","Same author, best friends on vacation."],["happy-place","Same author, a fake relationship on a friends' trip."],["love-hypothesis","Smart, funny and swoony."]],
   "people-we-meet":[["book-lovers","Same author, sharper banter."],["happy-place","Same author, an exes-in-one-bedroom setup."],["it-ends","A first love that comes back, with a lot more tears."]],
-  "rwrb":[["heated-rivalry","Two men in a secret romance, much spicier."],["love-hypothesis","A fake relationship that turns real."],["book-lovers","Banter at the same level."]],
-  "heated-rivalry":[["icebreaker","More hockey, a man and a woman this time."],["pucking-around","Hockey and heat, turned up."],["rwrb","Two men, a secret and a sweeter story."]],
+  "rwrb":[["heated-rivalry","Two rival athletes in a secret romance, much spicier."],["love-hypothesis","A fake relationship that turns real."],["book-lovers","Banter at the same level."]],
+  "heated-rivalry":[["icebreaker","More hockey, a man and a woman this time."],["pucking-around","Hockey and heat, turned up."],["rwrb","Two guys, a secret and a sweeter story."]],
   "haunting-adeline":[["lights-out","A masked man, played more for laughs."],["her-soul","Dark, explicit and paranormal."],["alchemised","Dark and obsessive, set in a fantasy war."]],
   "alchemised":[["gild","A captive heroine and a man who is more than he looks."],["serpent","Dark fantasy with a love story full of betrayal."],["haunting-adeline","Another dark obsession, set in the modern day."]],
   "powerless":[["fourth-wing","Deadly school, rival love interest, much bigger story."],["sun-queen","A deadly contest for a crown."],["lightlark","A game where one ruler has to die."]],
