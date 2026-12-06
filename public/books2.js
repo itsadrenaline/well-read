@@ -417,8 +417,8 @@ BOOKS.push(
  ser:[["The Ascended","Thais and Thatcher survive the Trials of Ascension and Thais kills the King of the Gods."],["Aesymarean book two","No title or date announced yet."]],
  recs:[["games-gods-play","A mortal forced into deadly games run by gods."],["sun-queen","A deadly contest and a dangerous immortal love interest."],["riftborne","Same authors, a hidden power and a lost-heir reveal."]]},
 
-{id:"between-tides", t:"Between Tides and Thunder", a:"Leena Kazak", heat:2, rom:65, size:"Standalone",
- status:"Standalone romantasy, published March 31, 2026. Content notes: a bombing, war and rebellion, a poisoning plot, an execution, a parent who is a villain.",
+{id:"between-tides", t:"Between Tides and Thunder", a:"Leena Kazak", heat:2, rom:65, size:"Standalone plus a companion",
+ status:"Standalone romantasy, published March 31, 2026, plus a companion, Between Sky and Sea (June 2, 2026), which retells the story from Zevayr's point of view; the author says to read this one first. Content notes: a bombing, war and rebellion, a poisoning plot, an execution, a parent who is a villain.",
  tr:["marriage","etl","prox","hidden"],
  tldr:"Princess Mayah of Tundrayn, a royal healer with a secret water gift, is promised to the crown prince of the enemy kingdom of Arbinj to seal a fragile peace. Instead, at the betrothal, the feared Dark Commander, Prince Zevayr, steps in and marries her. When rebels bomb their escort, the two of them have to walk for about a month through rebel-held wilderness to reach his capital. Along the way, the storm-wielding monster she was warned about turns out to be a grieving warrior, and she is hiding a plot of her own.",
  names:[["Mayah","","Heroine. Princess of Tundrayn, healer, secret waterwielder."],["Zevayr","","Prince of Arbinj, the Dark Commander, a stormwielder."],["King Tormik","","Mayah's father, King of Tundrayn."],["Faramir","","Crown Prince of Arbinj, Zevayr's half-brother, her original match."],["Daak","","Captain of the Tundrayni guard and Mayah's former lover."],["Tairna","","Zevayr's adoptive mother, a rebel leader."],["Sura","","Mayah's childhood friend."]],
@@ -430,7 +430,7 @@ BOOKS.push(
  dont:"So it is an arranged marriage book?",
  twist:"Mayah secretly goes along with her father's plan to poison the Arbinji royal family, helped by Daak. Zevayr uncovers it and executes Daak. Captured by Tundrayni forces, they learn King Tormik is a hidden stormwielder who murdered Mayah's mother and caused her childhood fear of storms. They escape to the Rebellion and confess their love. In the final battle Zevayr takes an ice spear meant for Mayah, she saves him with her healing and water magic, and she kills Tormik. The Rebellion overthrows King Varad, and Mayah and Zevayr end up ruling Arbinj together, uniting the two realms.",
  stage:{t:"The healer's hands",tpl:"hands",o:{water:1},steps:["Sit facing her and offer her your hand, palm down.","Let her hold it in both of hers like she is healing it.","Stay still and quiet until she lets go."],say:"Whatever you are hiding, you are safe with me."},
- ser:[["Between Tides and Thunder","An enemy princess and the Dark Commander, married by treaty, fall in love on the road. Standalone; no sequel announced."]],
+ ser:[["Between Tides and Thunder","An enemy princess and the Dark Commander, married by treaty, fall in love on the road."],["Between Sky and Sea","Companion, June 2, 2026. The same story from Zevayr's side: escorting his brother's betrothed and falling for her anyway."]],
  recs:[["hurricane-wars","An enemy prince with storm power and a forced alliance."],["bride","A political marriage to the enemy and a heroine with a secret."],["bridge-kingdom","A princess married into the enemy kingdom on a secret mission."]]},
 
 {id:"wolf-king", t:"The Wolf King", a:"Lauren Palphreyman", heat:4, rom:60, size:"Trilogy, 2 books out",
