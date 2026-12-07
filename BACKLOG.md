@@ -4,8 +4,7 @@ Work top to bottom. Remove a line once its full brief is in `public/books2.js`. 
 
 ## On her shelf (do these first)
 
-- threshing-day | Threshing Day | Rebecca Yarros
-- night-we-met | The Night We Met | Abby Jimenez
+None left.
 
 ## On her shelf, not on the site yet (identify, then add a full brief with a new id)
 
