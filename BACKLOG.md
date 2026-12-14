@@ -4,7 +4,7 @@ Work top to bottom. Remove a line once its full brief is in `public/books2.js`. 
 
 ## On her shelf (do these first)
 
-None left.
+- peculiar-stars | Peculiar Stars | Rebecca Yarros
 
 ## On her shelf, not on the site yet (identify, then add a full brief with a new id)
 
