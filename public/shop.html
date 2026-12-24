@@ -41,8 +41,8 @@ header nav a[aria-current]{border-bottom:2px solid var(--rose)}
 <main>
 <section class="hero">
   <div class="say"><h1>Dress for the chapter she is on</h1><p id="open">Shirts, mugs, hats and small jokes for the reader, and for the one quietly bringing her snacks.</p></div>
-  <a href="#cups" aria-label="See the Hers mug: do not speak, they are about to kiss"><img src="shop/mughers.webp" alt="Mug that says Hers. Do not speak. They are about to kiss."></a>
-  <a href="#cups" aria-label="See the His mug: did they kiss?"><img src="shop/mughis.webp" alt="Mug that says His. Did they kiss? Asking quietly."></a>
+  <a href="#cups" aria-label="See the Hers mug: do not speak, they are about to kiss"><img src="shop-img/mughers.webp" alt="Mug that says Hers. Do not speak. They are about to kiss."></a>
+  <a href="#cups" aria-label="See the His mug: did they kiss?"><img src="shop-img/mughis.webp" alt="Mug that says His. Did they kiss? Asking quietly."></a>
 </section>
 <style>
 .jump{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid #3A3058}
@@ -79,7 +79,7 @@ footer p{margin:0 0 8px;max-width:64ch}
  const usd=n=>'$'+(Number.isInteger(n)?n:n.toFixed(2));
  document.getElementById('jump').innerHTML=SHOP.map(s=>`<a href="#${s.id}">${s.t}</a>`).join('');
  document.getElementById('all').innerHTML=SHOP.map(s=>`<section class="sec" id="${s.id}" style="--c:${s.c}"><h2>${s.t}</h2><p class="k">${s.p}</p><ul class="g">${s.items.map(([k,n,l,a,b,u])=>{
-  const body=`<div class="pic"><img src="shop/${k}.webp" alt="${n}" width="600" height="720" loading="lazy"></div><h3>${n}</h3><p>${l}</p><b>${a===b?usd(a):usd(a)+' to '+usd(b)}</b>`;
+  const body=`<div class="pic"><img src="shop-img/${k}.webp" alt="${n}" width="600" height="720" loading="lazy"></div><h3>${n}</h3><p>${l}</p><b>${a===b?usd(a):usd(a)+' to '+usd(b)}</b>`;
   return `<li>${SHOP_OPEN?`<a href="${SHOP_URL+u}">${body}</a>`:`<div class="card">${body}</div>`}</li>`}).join('')}</ul></section>`).join('');
  if(!SHOP_OPEN)document.getElementById('open').textContent+=' Opening soon.';
 }

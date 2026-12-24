@@ -1,6 +1,6 @@
 // The Fourth Wingman shop catalog. Fourthwall prints and ships everything.
-// Set SHOP_OPEN to true once the Fourthwall shop is launched: every button then links to its product.
-var SHOP_OPEN = false;
+// SHOP_OPEN true links every product to the store; false hides the links and says "Opening soon".
+var SHOP_OPEN = true;
 var SHOP_URL = "https://fourth-wingman-shop.fourthwall.com/products/";
 // [picture, name, one line, lowest price, highest price, product address]
 var SHOP = [
@@ -43,7 +43,7 @@ var SHOP = [
  {id:"house", t:"For the house", p:"Welcome to the lair.", c:"#FFDD9E", items:[
   ["rug","Wipe Your Talons Rug","Quiet please, she is reading.",52,103.19,"wipe-your-talons-rug"],
   ["pillow","The One Bed Pillow","No pillow walls.",33,36,"the-one-bed-pillow"],
-  ["candle","Smells Like He Is Brooding Candle","A label with opinions. Pick the real scent at checkout.",28,28,"smells-like-he-is-brooding-candle"],
+  ["candle","Smells Like He Is Brooding Candle","Unscented. The label is doing all the brooding.",28,28,"smells-like-he-is-brooding-candle"],
   ["apron","He Cooks, She Reads Apron","The system works.",42,42,"he-cooks-she-reads-apron"],
   ["ptbr","Mount TBR Poster","He has been told not to climb it.",20,26,"mount-tbr-national-monument-poster"],
   ["pmetro","The Romantasy Line Poster","Change at Only One Bed.",20,26,"the-romantasy-line-poster"],
