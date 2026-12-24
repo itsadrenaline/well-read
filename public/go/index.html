@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Opening the store...</title>
+<link rel="icon" href="/brand/favicon-32.png" sizes="32x32">
+<style>
+  :root{--ink:#1a1420;--rose:#C9407A;--paper:#FBF7F4}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--paper);color:var(--ink);padding:24px;text-align:center}
+  .card{max-width:420px}
+  img{width:120px;height:auto;margin-bottom:18px}
+  h1{font-size:20px;margin:0 0 8px}
+  p{margin:0 0 16px;color:#6b5f68;font-size:15px;line-height:1.5}
+  a.go{display:inline-block;background:var(--rose);color:#fff;text-decoration:none;padding:12px 20px;border-radius:999px;font-weight:600}
+  .fine{margin-top:22px;font-size:12px;color:#9a8f96}
+</style>
+</head>
+<body>
+<div class="card">
+  <img src="/brand/badge.webp" alt="Fourth Wingman">
+  <h1>Taking you to the store</h1>
+  <p id="msg">One moment...</p>
+  <a class="go" id="manual" href="/">Continue</a>
+  <p class="fine">Fourth Wingman may earn a commission from purchases made through this link, at no extra cost to you.</p>
+</div>
+<script src="/links.js"></script>
+<script>
+  (function(){
+    function qs(name){
+      var m = new RegExp("[?&]"+name+"=([^&]*)").exec(location.search);
+      return m ? decodeURIComponent(m[1].replace(/\+/g," ")) : "";
+    }
+    var store = qs("s"), query = qs("q");
+    var dest = (typeof buildLink === "function" && store)
+      ? buildLink(store, query)
+      : ("https://www.google.com/search?q=" + encodeURIComponent(query || ""));
+    var storeName = (typeof STORES !== "undefined" && STORES[store]) ? STORES[store].name : "the store";
+    document.getElementById("msg").textContent = "Opening " + storeName + " for \u201C" + (query || "your search") + "\u201D.";
+    var btn = document.getElementById("manual");
+    btn.href = dest; btn.textContent = "Open " + storeName;
+    setTimeout(function(){ location.replace(dest); }, 700);
+  })();
+</script>
+</body>
+</html>

@@ -234,6 +234,19 @@ footer .sign span{display:block;color:var(--rose);font-family:var(--display);fon
 }
 @media (min-width:1000px){.moves{grid-template-columns:repeat(3,1fr)}}
 @media (prefers-reduced-motion:reduce){.deal.flip .inner{animation:none}html{scroll-behavior:auto}}
+.giftpick{display:grid;gap:6px;max-width:460px;margin-bottom:18px}
+.giftdate{background:rgba(255,92,138,.1);border:1px solid rgba(255,92,138,.3);border-radius:14px;padding:14px 16px;margin-bottom:18px;font-size:15px;line-height:1.5;color:var(--ink)}
+.giftdate b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--rose);margin-bottom:4px}
+.giftgrid{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:640px){.giftgrid{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.giftgrid{grid-template-columns:repeat(3,1fr)}}
+.gift{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:16px}
+.gift .store{align-self:flex-start;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.gift h4{margin:0;font-size:16px;color:var(--ink)}
+.gift p{margin:0;font-size:14px;color:var(--muted);line-height:1.45;flex:1}
+.gift a.find{min-height:44px;display:inline-flex;align-items:center;justify-content:center;background:var(--rose);color:#22071A;text-decoration:none;border-radius:999px;padding:10px 16px;font-weight:700;font-size:15px}
+.gift.merch{background:linear-gradient(135deg,rgba(255,92,138,.18),rgba(169,139,255,.16));border-color:rgba(255,92,138,.4)}
+.gift.merch.soon a.find{background:transparent;color:var(--rose);border:1.5px solid var(--rose)}
 </style>
 </head>
 <body>
@@ -243,12 +256,12 @@ footer .sign span{display:block;color:var(--rose);font-family:var(--display);fon
   <div class="wrap">
     <div class="top">
       <a class="mark" href="#" aria-label="Fourth Wingman, back to top"><img src="brand/fourthwingman.svg" alt="Fourth Wingman" width="140" height="50"></a>
-      <nav class="nav"><a href="#new">New</a><a href="#shelf">Shelf</a><a href="#moves">Moves</a><a href="#tropes">Tropes</a></nav>
+      <nav class="nav"><a href="#new">New</a><a href="#shelf">Shelf</a><a href="#gifts">Gifts</a><a href="#moves">Moves</a><a href="#tropes">Tropes</a></nav>
     </div>
     <div class="hero-copy">
       <h1>She is 400 pages deep. <em>Catch up in four minutes.</em></h1>
       <p>Find the book she is reading. Get the short version, the names to say right, a question for dinner, a move to try and the next book to buy her.</p>
-      <div class="cta"><a class="btn" href="#deck">Deal me something</a><a class="btn ghost" href="#shelf">Find her book</a></div>
+      <div class="cta"><a class="btn" href="#deck">Deal me something</a><a class="btn ghost" href="#shelf">Find her book</a><a class="btn ghost" href="#gifts">Find a gift</a></div>
     </div>
   </div>
 </header>
@@ -290,6 +303,17 @@ footer .sign span{display:block;color:var(--rose);font-family:var(--display);fon
     <div class="brief" id="brief"></div>
   </section>
 
+  <section id="gifts" style="--c:var(--rose)">
+    <div class="sec-head"><h2>Gift <span>finder</span></h2><p>Buying for a reader? Pick the book or series she is into and get a short list of things she would actually want, plus one date idea from that story.</p></div>
+    <div class="giftpick">
+      <label class="label" for="giftSel">Her book or series</label>
+      <select id="giftSel" aria-label="Choose her book or series"></select>
+    </div>
+    <div id="giftDate" class="giftdate" aria-live="polite"></div>
+    <div id="giftGrid" class="giftgrid" aria-live="polite"></div>
+    <p class="note" style="margin-top:14px">Links open a store search so you can pick the exact style and price. Fourth Wingman may earn a small commission from some purchases, at no extra cost to you.</p>
+  </section>
+
   <section id="moves" style="--c:var(--violet)">
     <div class="sec-head"><h2>The <span>moves</span></h2><p>These books run on body language. Six moves show up in almost every one of them. Here is where everything goes and what to say. Each full brief also has its own staged scene from that book.</p></div>
     <div class="moves" id="moveGrid"></div>
@@ -312,6 +336,8 @@ footer .sign span{display:block;color:var(--rose);font-family:var(--display);fon
 <script src="books2.js"></script>
 <script src="books3.js"></script>
 <script src="trends.js"></script>
+<script src="links.js"></script>
+<script src="gifts.js"></script>
 <script>
 var ICON = {
   line:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>',
@@ -486,7 +512,7 @@ BOOKS.forEach(function(b){
 MOVES.forEach(function(m){DECK.push({k:"move",m:m.id,text:m.t,how:m.steps.join(" ")+" Say: '"+m.say+"'"});});
 Object.keys(STAGE).forEach(function(id){var m=STAGE[id];DECK.push({k:"move",b:id,text:m.t,how:m.steps.join(" ")+" Say: '"+m.say+"'"});});
 
-var state={kind:"any",scope:"all",current:null,last:-1,genre:"all",trope:"",q:""};
+var state={kind:"any",scope:"all",current:null,last:-1,genre:"all",trope:"",q:"",gift:null};
 function loadJ(k,d){try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}}
 function saveJ(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 var shelf=loadJ("wr-shelf",[]).filter(function(id){return byId[id];});
@@ -517,10 +543,41 @@ function fetchCovers(){
   next(); next(); next();
 }
 function buyHTML(b){
-  var q=encodeURIComponent((b.ct||b.t)+" "+b.a), t=encodeURIComponent(b.ct||b.t);
-  return '<div class="buy"><span class="label" style="align-self:center">Listen</span><a class="btn ghost" target="_blank" rel="noopener" href="https://www.audible.com/search?keywords='+q+'">Audible</a><a class="btn ghost" target="_blank" rel="noopener" href="https://www.overdrive.com/search?q='+t+'">Libby</a><a class="btn ghost" target="_blank" rel="noopener" href="https://www.hoopladigital.com/search?q='+t+'&scope=everything">Hoopla</a></div><div class="buy"><span class="label" style="align-self:center">Buy</span><a class="btn amber" target="_blank" rel="noopener" href="https://www.amazon.com/s?k='+q+'">Buy on Amazon</a><a class="btn ghost" target="_blank" rel="noopener" href="https://bookshop.org/search?keywords='+q+'">Buy on Bookshop</a></div>';
+  var raw=(b.ct||b.t)+" "+b.a, q=encodeURIComponent(raw), t=encodeURIComponent(b.ct||b.t);
+  var amz=(typeof goLink==="function")?goLink("amazon",raw):("https://www.amazon.com/s?k="+q);
+  var bks=(typeof goLink==="function")?goLink("bookshop",raw):("https://bookshop.org/search?keywords="+q);
+  return '<div class="buy"><span class="label" style="align-self:center">Listen</span><a class="btn ghost" target="_blank" rel="noopener" href="https://www.audible.com/search?keywords='+q+'">Audible</a><a class="btn ghost" target="_blank" rel="noopener" href="https://www.overdrive.com/search?q='+t+'">Libby</a><a class="btn ghost" target="_blank" rel="noopener" href="https://www.hoopladigital.com/search?q='+t+'&scope=everything">Hoopla</a></div><div class="buy"><span class="label" style="align-self:center">Buy</span><a class="btn amber" target="_blank" rel="noopener" href="'+amz+'">Buy on Amazon</a><a class="btn ghost" target="_blank" rel="noopener" href="'+bks+'">Buy on Bookshop</a></div>';
 }
 
+function giftDefault(){
+  if(state.gift&&byId[state.gift]) return state.gift;
+  var full=BOOKS.filter(function(b){return b.full;}); return (full[0]||BOOKS[0]).id;
+}
+function renderGiftSel(){
+  var el=document.getElementById("giftSel"); if(!el) return;
+  var html="";
+  if(shelf.length) html+='<optgroup label="What she is reading">'+shelf.map(function(id){return byId[id]?'<option value="'+id+'">'+esc(byId[id].t)+'</option>':'';}).join("")+'</optgroup>';
+  html+='<optgroup label="All books and series">'+BOOKS.map(function(b){return '<option value="'+b.id+'">'+esc(b.t)+'</option>';}).join("")+'</optgroup>';
+  el.innerHTML=html; el.value=giftDefault();
+}
+function renderGifts(){
+  var grid=document.getElementById("giftGrid"), dateBox=document.getElementById("giftDate"); if(!grid) return;
+  var id=giftDefault(), b=byId[id]; if(!b){grid.innerHTML="";return;}
+  if(typeof giftsFor!=="function"){grid.innerHTML='<p class="empty">Gift list is loading.</p>';return;}
+  dateBox.innerHTML='<b>One date idea from '+esc(b.t)+'</b>'+esc(giftDateIdea(b));
+  var cards=[];
+  if(typeof MERCH!=="undefined"){
+    if(MERCH.ready&&MERCH.url){
+      cards.push('<div class="gift merch"><span class="store">Our shop</span><h4>'+esc(MERCH.label)+'</h4><p>'+esc(MERCH.note)+'</p><a class="find" target="_blank" rel="noopener" href="'+esc(MERCH.url)+'">Shop Fourth Wingman</a></div>');
+    } else {
+      cards.push('<div class="gift merch soon"><span class="store">Coming soon</span><h4>'+esc(MERCH.label)+'</h4><p>Our own shirts and mugs are on the way. Check back, or follow along.</p><a class="find" href="#new">See what is new</a></div>');
+    }
+  }
+  giftsFor(b).forEach(function(g){
+    cards.push('<div class="gift"><span class="store">'+esc((typeof STORES!=="undefined"&&STORES[g.store]?STORES[g.store].name:g.store))+'</span><h4>'+esc(g.label)+'</h4><p>'+esc(g.note)+'</p><a class="find" target="_blank" rel="noopener" href="'+esc(g.url)+'">Find it</a></div>');
+  });
+  grid.innerHTML=cards.join("");
+}
 function renderKinds(){
   var html='<button class="chip" data-k="any" aria-pressed="'+(state.kind==="any")+'">Anything</button>';
   Object.keys(KIND).forEach(function(k){html+='<button class="chip" data-k="'+k+'" aria-pressed="'+(state.kind===k)+'">'+KIND[k].name+'</button>';});
@@ -620,7 +677,7 @@ function renderBrief(){
 }
 function showBook(id,scroll){
   if(!byId[id]) return;
-  state.current=id; renderTiles(); renderBrief();
+  state.current=id; state.gift=id; renderTiles(); renderBrief(); renderGiftSel(); renderGifts();
   if(scroll) document.getElementById("brief-anchor").scrollIntoView({block:"start"});
 }
 function renderMoves(){
@@ -660,12 +717,13 @@ document.addEventListener("click",function(e){
   if(t.dataset.open){var id=t.dataset.open; if(location.hash==="#"+id){showBook(id,true);}else{location.hash=id;} return;}
   if(t.id==="reading"){
     var i=shelf.indexOf(state.current); if(i>=0){shelf.splice(i,1);}else{shelf.push(state.current);}
-    saveJ("wr-shelf",shelf); renderScope(); renderTiles(); renderBrief(); return;
+    saveJ("wr-shelf",shelf); renderScope(); renderTiles(); renderBrief(); renderGiftSel(); renderGifts(); return;
   }
 });
 document.getElementById("scope").addEventListener("change",function(e){state.scope=e.target.value;deal(true);});
 document.getElementById("tropeSel").addEventListener("change",function(e){state.trope=e.target.value;renderTiles();});
 document.getElementById("q").addEventListener("input",function(e){state.q=e.target.value;renderTiles();});
+document.getElementById("giftSel").addEventListener("change",function(e){state.gift=e.target.value;renderGifts();});
 window.addEventListener("hashchange",function(){var id=location.hash.slice(1); if(byId[id]) showBook(id,true);});
 
 /* hero: a slow pan along her bookshelf at night. If a hero.mp4 sits next to this page, it plays instead. */
@@ -777,7 +835,7 @@ window.addEventListener("hashchange",function(){var id=location.hash.slice(1); i
   if(vid&&location.protocol.indexOf("http")===0&&!/claude/.test(location.hostname)){vid.addEventListener("canplay",function(){vid.classList.add("on");});vid.src="hero.mp4";}
 })();
 
-renderKinds(); renderScope(); renderFilters(); renderMoves(); renderTropes(); renderNew();
+renderKinds(); renderScope(); renderFilters(); renderMoves(); renderTropes(); renderNew(); renderGiftSel(); renderGifts();
 var start=location.hash.slice(1);
 showBook(byId[start]?start:(shelf[0]||"acotar"), !!byId[start]);
 deal(false);
