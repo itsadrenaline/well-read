@@ -4,6 +4,19 @@ var SHOP_OPEN = true;
 var SHOP_URL = "https://fourth-wingman-shop.fourthwall.com/products/";
 // [picture, name, one line, lowest price, highest price, product address]
 var SHOP = [
+ {id:"originals", t:"Wear the wings", p:"The badge, the pocket badge and the name. Lots of colors.", c:"#FFDD9E", url:"https://fourth-wingman-originals-shop.fourthwall.com/products/",
+  note:"The logo line has its own checkout, separate from the rest of the shop.", items:[
+  ["fwbig","Big Badge Tee","Heavyweight cotton. 12 colors.",32,34,"fourth-wingman-tee-big-badge"],
+  ["fwpock","Pocket Badge Tee","Small, on the left chest. 12 colors.",32,34,"fourth-wingman-tee-pocket-badge"],
+  ["fwword","Wordmark Tee","The name, with wings. 9 colors.",32,34,"fourth-wingman-tee-wordmark"],
+  ["fwpants","Wingman Sweatpants","The name down the leg. 6 colors.",60,62,"fourth-wingman-sweatpants"],
+  ["fwwbig","Women's Big Badge Tee","Relaxed fit, soft cotton. 11 colors.",32,34,"fourth-wingman-womens-tee-big-badge"],
+  ["fwwpock","Women's Pocket Badge Tee","Small, on the left chest. 11 colors.",32,34,"fourth-wingman-womens-tee-pocket-badge"],
+  ["fwwword","Women's Wordmark Tee","The name, with wings. 8 colors.",32,34,"fourth-wingman-womens-tee-wordmark"],
+  ["fwwpants","Women's Sweatpants","Name on one leg, badge on the other. 5 colors.",64,66,"fourth-wingman-womens-sweatpants"],
+  ["fwkbig","Kids Big Badge Tee","For the smallest wingman. 11 colors.",26,26,"fourth-wingman-kids-tee-big-badge"],
+  ["fwkpock","Kids Pocket Badge Tee","Small, on the left chest. 11 colors.",26,26,"fourth-wingman-kids-tee-pocket-badge"],
+  ["fwkword","Kids Wordmark Tee","The name, with wings. 7 colors.",26,26,"fourth-wingman-kids-tee-wordmark"]]},
  {id:"him", t:"For him", p:"He did not read it. He is very supportive.", c:"#BFE6DD", items:[
   ["briefed","I Was Briefed Tee","Case file 412-B. Mostly redacted.",32,38,"i-was-briefed-tee"],
   ["lean","Husband Leaning Tee","A public safety notice.",32,38,"husband-leaning-tee"],
