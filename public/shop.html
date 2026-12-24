@@ -37,7 +37,7 @@ header nav a[aria-current]{border-bottom:2px solid var(--rose)}
 .hero img{display:block;width:100%;height:clamp(230px,44vw,520px);object-fit:contain}
 .hero a{background:#ECECEC}
 </style>
-<header><div class="w"><a href="./" aria-label="Fourth Wingman home"><img src="brand/fourthwingman.svg" alt="Fourth Wingman" width="129" height="46"></a><nav><a href="./">Books</a><a href="#him" aria-current="page">Shop</a></nav></div></header>
+<header><div class="w"><a href="./" aria-label="Fourth Wingman home"><img src="brand/fourthwingman.svg" alt="Fourth Wingman" width="129" height="46"></a><nav><a href="./">Books</a><a href="shop" aria-current="page">Shop</a></nav></div></header>
 <main>
 <section class="hero">
   <div class="say"><h1>Dress for the chapter she is on</h1><p id="open">Shirts, mugs, hats and small jokes for the reader, and for the one quietly bringing her snacks.</p></div>
@@ -51,6 +51,7 @@ header nav a[aria-current]{border-bottom:2px solid var(--rose)}
 .jump a:hover{color:var(--ink)}
 .sec{padding:44px 0 8px}
 .sec p.k{margin:6px 0 18px;font:italic 600 24px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--muted)}
+.sec p.n{margin:-8px 0 18px;color:var(--muted);font-size:15px}
 .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px 16px;list-style:none;margin:0;padding:0}
 .sec h2{color:var(--c)}
 .g .pic{background:#ECECEC;border-radius:10px;overflow:hidden}
@@ -78,9 +79,9 @@ footer p{margin:0 0 8px;max-width:64ch}
 {
  const usd=n=>'$'+(Number.isInteger(n)?n:n.toFixed(2));
  document.getElementById('jump').innerHTML=SHOP.map(s=>`<a href="#${s.id}">${s.t}</a>`).join('');
- document.getElementById('all').innerHTML=SHOP.map(s=>`<section class="sec" id="${s.id}" style="--c:${s.c}"><h2>${s.t}</h2><p class="k">${s.p}</p><ul class="g">${s.items.map(([k,n,l,a,b,u])=>{
+ document.getElementById('all').innerHTML=SHOP.map(s=>`<section class="sec" id="${s.id}" style="--c:${s.c}"><h2>${s.t}</h2><p class="k">${s.p}</p>${s.note?`<p class="n">${s.note}</p>`:""}<ul class="g">${s.items.map(([k,n,l,a,b,u])=>{
   const body=`<div class="pic"><img src="shop-img/${k}.webp" alt="${n}" width="600" height="720" loading="lazy"></div><h3>${n}</h3><p>${l}</p><b>${a===b?usd(a):usd(a)+' to '+usd(b)}</b>`;
-  return `<li>${SHOP_OPEN?`<a href="${SHOP_URL+u}">${body}</a>`:`<div class="card">${body}</div>`}</li>`}).join('')}</ul></section>`).join('');
+  return `<li>${SHOP_OPEN?`<a href="${(s.url||SHOP_URL)+u}">${body}</a>`:`<div class="card">${body}</div>`}</li>`}).join('')}</ul></section>`).join('');
  if(!SHOP_OPEN)document.getElementById('open').textContent+=' Opening soon.';
 }
 </script>
