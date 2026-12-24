@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fourth Wingman shop</title>
+<meta name="claude:search" content="The Fourth Wingman merch catalog: funny shirts, hoodies, sweatpants, hats, mugs, home goods, stickers and badges for romantasy readers and their partners, sorted into for him, for her, kids, hats, cups, house and small stuff. A colorful storefront page to browse by section.">
+<meta name="description" content="Shirts, mugs, hats and small jokes for the reader and the one bringing her snacks.">
+<link rel="canonical" href="https://fourthwingman.com/shop">
+<meta name="theme-color" content="#120E1F">
+<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=Barlow:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#120E1F;--ink:#F4EFF8;--muted:#B9AFCC;--rose:#FF5C8A;--dark:#1C1230}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font:700 40px/1.02 Antonio,"Arial Narrow",Impact,sans-serif;text-transform:uppercase;margin:0;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid #FFB547;outline-offset:3px}
+.w{max-width:1240px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+header .w{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px}
+header img{display:block;height:46px;width:auto}
+header nav{display:flex;gap:18px;font-weight:600}
+header nav a{text-decoration:none;padding:10px 0}
+header nav a[aria-current]{border-bottom:2px solid var(--rose)}
+.hero{display:grid;grid-template-columns:1fr 1fr;color:var(--dark)}
+.hero .say{grid-column:1/-1;background:var(--rose);padding:34px 16px 28px;text-align:center}
+.hero h1{font-size:clamp(40px,9vw,84px)}
+.hero p{margin:12px auto 0;max-width:46ch;font-size:18px;font-weight:500}
+.hero a{display:block;text-decoration:none;overflow:hidden}
+.hero img{display:block;width:100%;height:clamp(230px,44vw,520px);object-fit:contain}
+.hero a{background:#ECECEC}
+</style>
+<header><div class="w"><a href="./" aria-label="Fourth Wingman home"><img src="brand/fourthwingman.svg" alt="Fourth Wingman" width="129" height="46"></a><nav><a href="./">Books</a><a href="#him" aria-current="page">Shop</a></nav></div></header>
+<main>
+<section class="hero">
+  <div class="say"><h1>Dress for the chapter she is on</h1><p id="open">Shirts, mugs, hats and small jokes for the reader, and for the one quietly bringing her snacks.</p></div>
+  <a href="#cups" aria-label="See the Hers mug: do not speak, they are about to kiss"><img src="shop/mughers.webp" alt="Mug that says Hers. Do not speak. They are about to kiss."></a>
+  <a href="#cups" aria-label="See the His mug: did they kiss?"><img src="shop/mughis.webp" alt="Mug that says His. Did they kiss? Asking quietly."></a>
+</section>
+<style>
+.jump{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid #3A3058}
+.jump .w{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+.jump a{flex:none;padding:14px 0;font-weight:600;text-decoration:none;color:var(--muted)}
+.jump a:hover{color:var(--ink)}
+.sec{padding:44px 0 8px}
+.sec p.k{margin:6px 0 18px;font:italic 600 24px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--muted)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px 16px;list-style:none;margin:0;padding:0}
+.sec h2{color:var(--c)}
+.g .pic{background:#ECECEC;border-radius:10px;overflow:hidden}
+.g img{display:block;width:100%;height:auto;aspect-ratio:5/6;object-fit:cover;transition:transform .25s}
+.g a:hover img{transform:scale(1.035)}
+.g a,.g div.card{display:block;text-decoration:none}
+.g h3{margin:12px 0 2px;font-size:17px;line-height:1.25;font-weight:700}
+.g p{margin:0;color:var(--muted);font-size:15px;line-height:1.35}
+.g b{display:block;margin-top:6px;font-size:16px}
+@media(max-width:620px){.g{grid-template-columns:1fr 1fr;gap:22px 12px}.g h3{font-size:15px}.g p{font-size:14px}header nav{gap:14px}.sec{padding-top:34px}}
+</style>
+<nav class="jump" aria-label="Shop sections"><div class="w" id="jump"></div></nav>
+<div class="w" id="all"></div>
+</main>
+<style>
+footer{margin-top:56px;background:#F6EEDD;color:var(--dark);padding:34px 0}
+footer .w{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center}
+footer img{width:100%;max-width:250px;height:auto}
+footer p{margin:0 0 8px;max-width:64ch}
+@media(max-width:620px){footer .w{grid-template-columns:1fr}}
+</style>
+<footer><div class="w"><img src="brand/badge.webp" alt="Fourth Wingman badge" width="240" height="104"><div><p><b>Made to order.</b> Every piece is printed when you buy it and shipped by our print partner, Fourthwall. Prices are in US dollars. Shipping is added at checkout.</p><p>All jokes and drawings are our own. Fourth Wingman is independent and is not affiliated with any author, book or publisher.</p></div></div></footer>
+<script src="shop.js"></script>
+<script>
+{
+ const usd=n=>'$'+(Number.isInteger(n)?n:n.toFixed(2));
+ document.getElementById('jump').innerHTML=SHOP.map(s=>`<a href="#${s.id}">${s.t}</a>`).join('');
+ document.getElementById('all').innerHTML=SHOP.map(s=>`<section class="sec" id="${s.id}" style="--c:${s.c}"><h2>${s.t}</h2><p class="k">${s.p}</p><ul class="g">${s.items.map(([k,n,l,a,b,u])=>{
+  const body=`<div class="pic"><img src="shop/${k}.webp" alt="${n}" width="600" height="720" loading="lazy"></div><h3>${n}</h3><p>${l}</p><b>${a===b?usd(a):usd(a)+' to '+usd(b)}</b>`;
+  return `<li>${SHOP_OPEN?`<a href="${SHOP_URL+u}">${body}</a>`:`<div class="card">${body}</div>`}</li>`}).join('')}</ul></section>`).join('');
+ if(!SHOP_OPEN)document.getElementById('open').textContent+=' Opening soon.';
+}
+</script>
+</body>
+</html>
